@@ -18,3 +18,96 @@ body {
 .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
+
+@keyframes gear-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gear-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes moto-ride {
+  0% {
+    left: 4%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 92%;
+    opacity: 0;
+  }
+}
+
+@keyframes moto-bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gear {
+  animation: gear-spin 18s linear infinite;
+  transform-origin: center;
+}
+
+.animate-gear-reverse {
+  animation: gear-spin-reverse 12s linear infinite;
+  transform-origin: center;
+}
+
+.animate-wheel {
+  animation: gear-spin 0.9s linear infinite;
+  transform-origin: center;
+}
+
+.animate-moto-ride {
+  animation: moto-ride 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-moto-bounce {
+  animation: moto-bounce 0.45s ease-in-out infinite;
+}
+
+.animate-tab-in {
+  animation: tab-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gear,
+  .animate-gear-reverse,
+  .animate-wheel,
+  .animate-moto-ride,
+  .animate-moto-bounce {
+    animation: none !important;
+  }
+}

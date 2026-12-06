@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Check, Copy, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { SprocketPair } from "./WorkshopMotion";
 
 const PHONE_DISPLAY = "(11) 98239-1515";
 const PHONE_RAW = "11982391515";
@@ -24,8 +25,12 @@ export function ContactSection() {
   return (
     <section id="contato" className="border-t border-slate-200 bg-white py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-8 rounded-2xl border border-slate-800 bg-[#0C0E11] p-6 text-slate-100 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="relative overflow-hidden grid gap-8 rounded-2xl border border-slate-800 bg-[#0C0E11] p-6 text-slate-100 sm:p-10 lg:grid-cols-12">
+          <div className="pointer-events-none absolute -top-6 right-8 opacity-15 text-slate-400">
+            <SprocketPair size={140} />
+          </div>
+
+          <div className="relative z-10 lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded border border-[#FF6B35]/40 bg-[#FF6B35]/10 px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#FF8559]">
               <ShieldCheck className="h-3.5 w-3.5" />
               Entre em contato · Adquira seu ERP
@@ -42,9 +47,9 @@ export function ContactSection() {
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[
-                { n: "01", t: "Chame no WhatsApp", d: "Tire dúvidas e veja uma demo rápida ao vivo." },
-                { n: "02", t: "Ativação sob medida", d: "Configuramos sua oficina com logo e equipe." },
-                { n: "03", t: "Comece no mesmo dia", d: "Acesse do PC do balcão ou direto do celular." },
+                { n: "01", t: "Chame no WhatsApp", d: "Tire dúvidas e veja uma demonstração rápida ao vivo." },
+                { n: "02", t: "Ativação sob medida", d: "Configuramos sua oficina com logo, equipe e perfis." },
+                { n: "03", t: "Comece no mesmo dia", d: "Acesse do PC do balcão, tablet ou celular da bancada." },
               ].map((step) => (
                 <div key={step.n} className="rounded-lg border border-slate-800 bg-[#13161B] p-3.5">
                   <span className="font-mono text-xs font-bold text-[#FF6B35]">{step.n}</span>
@@ -53,9 +58,15 @@ export function ContactSection() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-400">
+              <span>• Sem taxa de instalação oculta</span>
+              <span>• Dados isolados por oficina</span>
+              <span>• Suporte humano direto</span>
+            </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#13161B] p-6 lg:col-span-5">
+          <div className="relative z-10 flex flex-col justify-between rounded-xl border border-slate-800 bg-[#13161B] p-6 lg:col-span-5">
             <div>
               <h3 className="text-lg font-bold text-white">Fale diretamente com o responsável</h3>
               <p className="mt-1 text-xs text-slate-400">
@@ -86,7 +97,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => copy("phone", PHONE_RAW)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-800 bg-[#0C0E11] px-3 py-2 text-xs text-slate-300 hover:border-slate-600"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-800 bg-[#0C0E11] px-3 py-2 text-xs text-slate-300 transition hover:border-slate-600"
                 >
                   {copied === "phone" ? (
                     <>
@@ -101,7 +112,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => copy("email", EMAIL)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-800 bg-[#0C0E11] px-3 py-2 text-xs text-slate-300 hover:border-slate-600"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-800 bg-[#0C0E11] px-3 py-2 text-xs text-slate-300 transition hover:border-slate-600"
                 >
                   {copied === "email" ? (
                     <>
