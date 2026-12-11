@@ -50,6 +50,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { IconBar, IconBarItem } from "@/components/ui/icon-bar";
 
 /* ------------------------------------------------------------------ types */
 
@@ -855,50 +856,39 @@ export function FernlyDashboard({
                 </div>
               </div>
 
-              <div className="mt-5 space-y-5">
+              <IconBar
+                value={view}
+                onValueChange={(next) => {
+                  if (next) setView(next as View);
+                }}
+                className="mt-5 w-full flex-col items-start gap-4 [--ic-accent:var(--fy-soft)] [--ic-accent-foreground:var(--fy-strong)] [--ic-muted:var(--muted)] [--ic-muted-foreground:var(--muted-foreground)] [--ic-foreground:var(--foreground)] [--ic-ring:var(--fy-600)] dark:[--ic-accent:var(--fy-soft)] dark:[--ic-accent-foreground:var(--fy-strong)] dark:[--ic-muted:var(--muted)] dark:[--ic-muted-foreground:var(--muted-foreground)] dark:[--ic-foreground:var(--foreground)]"
+              >
                 {NAV_GROUPS.map((group) => (
-                  <div key={group.id}>
-                    <div className="px-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--fy-faint)]">
+                  <div key={group.id} className="w-full">
+                    <div className="px-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--fy-faint)]">
                       {group.label}
                     </div>
-                    <nav className="mt-1.5 flex flex-wrap gap-1 lg:flex-col" aria-label={group.label}>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
                       {group.items.map((item) => {
-                        const Icon = item.icon;
                         const active = view === item.id;
                         return (
-                          <button
+                          <IconBarItem
                             key={item.id}
-                            type="button"
-                            onClick={() => setView(item.id)}
-                            className={`fy-focus relative flex items-center justify-between rounded-[11px] px-2.5 py-2 text-left text-[13px] font-medium transition-colors cursor-pointer ${
+                            value={item.id}
+                            icon={item.icon}
+                            label={item.id === "tasks" ? `Ordens (${stats.open})` : item.label}
+                            className={
                               active
-                                ? "text-[var(--fy-strong)] font-semibold"
-                                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-                            }`}
-                          >
-                            {active && (
-                              <motion.span
-                                layoutId={`fy-nav-${uid}`}
-                                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                                className="absolute inset-0 rounded-[11px] bg-[var(--fy-soft)]"
-                              />
-                            )}
-                            <span className="relative z-10 flex items-center gap-2.5">
-                              <Icon className={`h-4 w-4 ${active ? "text-[var(--fy-700)]" : ""}`} />
-                              <span>{item.label}</span>
-                            </span>
-                            {item.id === "tasks" && (
-                              <span className="relative z-10 ml-2 rounded-full bg-[var(--fy-mark-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--fy-text)]">
-                                {stats.open}
-                              </span>
-                            )}
-                          </button>
+                                ? "bg-[var(--fy-soft)] text-[var(--fy-strong)] font-semibold ring-1 ring-[var(--fy-line)]/25"
+                                : ""
+                            }
+                          />
                         );
                       })}
-                    </nav>
+                    </div>
                   </div>
                 ))}
-              </div>
+              </IconBar>
             </div>
 
             {/* Cartão promocional PWA / Mobile */}
