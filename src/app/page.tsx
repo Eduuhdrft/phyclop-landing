@@ -18,6 +18,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { RoleSegments } from "@/components/RoleSegments";
 import { SystemShowcase } from "@/components/SystemShowcase";
 import { ThreeCanvas } from "@/components/ThreeCanvas";
+import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import { MotoJourneyTrack, SprocketPair } from "@/components/WorkshopMotion";
 
 const ERP_URL = "https://phy.phyclop.com.br";
@@ -435,6 +436,37 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* Bento arquitetônico Ink Orbit com diagramas ao vivo do fluxo do PhyPass */}
+      <InkOrbitFeatures
+        theme="dark"
+        brand="PhyPass"
+        tag="Arquitetura do sistema"
+        title={"Fluxo vivo da *oficina*\nao caixa fechado"}
+        collaboration={{
+          title: "Equipe conectada em tempo real",
+          description:
+            "Atendente, mecânico-chefe, mecânico e balcão atualizam o Kanban e as ordens juntos — sem apertar F5.",
+        }}
+        reports={{
+          title: "OS e orçamentos gerados na hora",
+          description:
+            "Link de aprovação no WhatsApp, impressão com sua logo e histórico completo salvo na placa Mercosul.",
+        }}
+        integrations={{
+          title: "Ferramentas do dia a dia unificadas",
+          description:
+            "Tabela FIPE oficial, WhatsApp, leitor de código de barras e venda de balcão (PDV) falando entre si.",
+          tools: ["FIPE", "WhatsApp", "Scanner", "PDV"],
+        }}
+        insights={{
+          title: "Financeiro & Resultado Líquido",
+          description:
+            "Passe o mouse no gráfico: faturamento bruto, despesas por categoria e lucro líquido mês a mês.",
+          values: [24, 29, 27, 35, 38, 44, 42, 51, 56, 63, 71, 79],
+          forecastFrom: 8,
+        }}
+      />
 
       {/* Segmentos de Perfis (Dono, Mecânico-Chefe, Atendente, Mecânico/Auxiliar) */}
       <RoleSegments />
