@@ -4,14 +4,18 @@ import {
   Bike,
   CheckCircle2,
   ClipboardCheck,
+  Gauge,
   Kanban,
   MessageCircle,
+  Printer,
+  ShieldCheck,
   Smartphone,
   TrendingUp,
-  Users,
   Wrench,
+  Zap,
 } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
+import { RoleSegments } from "@/components/RoleSegments";
 import { SystemShowcase } from "@/components/SystemShowcase";
 import { ThreeCanvas } from "@/components/ThreeCanvas";
 import { MotoJourneyTrack, SprocketPair } from "@/components/WorkshopMotion";
@@ -59,18 +63,21 @@ export default function LandingPage() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex" aria-label="Seções">
+          <nav className="hidden items-center gap-5 text-sm font-medium text-slate-300 md:flex" aria-label="Seções">
             <a href="#passos" className="transition hover:text-white">
-              Como funciona
+              Fluxo
             </a>
             <a href="#recursos" className="transition hover:text-white">
-              O que inclui
+              Funções
+            </a>
+            <a href="#perfis" className="transition hover:text-white">
+              Perfis
             </a>
             <a href="#tour" className="transition hover:text-white">
-              Por dentro do sistema
+              Telas reais
             </a>
             <a href="#contato" className="transition hover:text-[#FF8559]">
-              Entre em contato
+              Contato
             </a>
           </nav>
 
@@ -104,12 +111,13 @@ export default function LandingPage() {
 
             <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
               Controle a oficina inteira pela{" "}
-              <span className="text-[#FF6B35]">placa da moto</span> — sem papel e sem achismo.
+              <span className="text-[#FF6B35]">placa da moto</span> — do balcão ao elevador.
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Da entrada da moto no elevador à entrega com histórico completo: ordens de serviço em Kanban,
-              aprovação de orçamento pelo WhatsApp, leitor de código de barras, PDV e financeiro no verde.
+              Ordens de serviço em Quadro Kanban, aprovação de orçamento no WhatsApp sem senha,
+              leitor de código de barras, venda rápida de balcão (PDV), perfis separados para equipe
+              e financeiro completo no verde.
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -117,7 +125,7 @@ export default function LandingPage() {
                 href="#tour"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-[#FF6B35] px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-[#FF8559]"
               >
-                Ver o sistema por dentro
+                Ver telas reais do sistema
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
@@ -138,11 +146,11 @@ export default function LandingPage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-teal-400" />
-                Funciona no PC do balcão e no celular
+                Perfis para Dono, Chefe, Atendente e Mecânico
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-teal-400" />
-                Tema claro e escuro
+                PC, Tablet e Celular (PWA)
               </span>
             </div>
           </div>
@@ -196,7 +204,7 @@ export default function LandingPage() {
                   href="#tour"
                   className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
                 >
-                  Ver fluxo completo →
+                  Ver telas reais →
                 </a>
               </div>
             </div>
@@ -204,19 +212,19 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Fluxo didático passo a passo com moto andando entre os 4 quadrados e engrenagens */}
+      {/* Fluxo didático passo a passo com moto andando entre os quadrados + fluxo completo */}
       <section id="passos" className="bg-white py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D83B0E]">
-                Simples de usar no dia a dia
+                Fluxo completo do processo
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                Da chegada da moto à entrega em 4 passos claros
+                Da chegada da moto à entrega: quem faz o quê em cada etapa
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                Feito para quem trabalha com a mão na graxa: poucos cliques para abrir a ordem e zero papel perdido.
+                Cada pessoa da oficina sabe o momento exato de agir — e tudo se atualiza sozinho em tempo real.
               </p>
             </div>
 
@@ -231,28 +239,28 @@ export default function LandingPage() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
-                  step: "PASSO 01",
+                  step: "PASSO 01 · ATENDENTE",
                   icon: ClipboardCheck,
-                  title: "Abre a OS pela placa",
-                  desc: "Escolha o cliente e a moto já com foto e tabela FIPE integrada, registre a quilometragem e atribua o mecânico.",
+                  title: "Entrada pela placa + FIPE",
+                  desc: "Cadastra cliente e moto (com tabela FIPE e foto), registra quilometragem, problema relatado e escolhe o mecânico.",
                 },
                 {
-                  step: "PASSO 02",
+                  step: "PASSO 02 · CLIENTE + ZAP",
                   icon: Smartphone,
-                  title: "Aprova no WhatsApp",
-                  desc: "Envie o link do orçamento direto para o celular do cliente. Ele aprova ou responde com 1 toque.",
+                  title: "Diagnóstico e aprovação",
+                  desc: "O mecânico avalia a moto; você manda o link do orçamento no WhatsApp e o cliente aprova ou comenta com 1 clique.",
                 },
                 {
-                  step: "PASSO 03",
+                  step: "PASSO 03 · MECÂNICO + ESTOQUE",
                   icon: Barcode,
-                  title: "Peças dão baixa na hora",
-                  desc: "Adicionou filtro, vela ou kit relação na OS? O estoque já atualiza e avisa se alguma peça chegou no mínimo.",
+                  title: "Execução e baixa automática",
+                  desc: "As peças lançadas na OS já dão baixa no estoque na hora. Se faltar alguma, a OS fica em Aguardando peça no Kanban.",
                 },
                 {
-                  step: "PASSO 04",
+                  step: "PASSO 04 · ENTREGA + CAIXA",
                   icon: Wrench,
-                  title: "Entrega e caixa atualizado",
-                  desc: "Entregou a moto, o faturamento vai na hora para o Financeiro e a manutenção entra no histórico da placa.",
+                  title: "Entrega, histórico e lucro",
+                  desc: "Ao entregar a moto, a OS sai do pátio, entra no histórico da placa e o valor soma direto no Financeiro do mês.",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -262,11 +270,11 @@ export default function LandingPage() {
                     className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-[#F3F3F1] p-5 transition duration-200 hover:-translate-y-1 hover:border-[#D83B0E] hover:bg-white hover:shadow-md"
                   >
                     <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-[#D83B0E]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold text-[#D83B0E]">
                           {item.step}
                         </span>
-                        <Icon className="h-5 w-5 text-slate-700 transition group-hover:text-[#D83B0E]" />
+                        <Icon className="h-5 w-5 shrink-0 text-slate-700 transition group-hover:text-[#D83B0E]" />
                       </div>
                       <h3 className="mt-4 text-lg font-bold text-slate-950">{item.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
@@ -275,23 +283,52 @@ export default function LandingPage() {
                 );
               })}
             </div>
+
+            {/* Trilha das 10 etapas da OS */}
+            <div className="mt-8 rounded-xl border border-slate-200 bg-[#F3F3F1] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Sequência completa de estados da Ordem de Serviço
+                </span>
+                <span className="text-xs text-slate-500">
+                  As 8 primeiras ficam ao vivo no Pátio e no Kanban · sai ao Entregar ou Cancelar
+                </span>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                {[
+                  { label: "1. Aberta", cls: "bg-white border-slate-300 text-slate-700" },
+                  { label: "2. Aguard. diagnóstico", cls: "bg-amber-50 border-amber-200 text-amber-800" },
+                  { label: "3. Em diagnóstico", cls: "bg-sky-50 border-sky-200 text-sky-800" },
+                  { label: "4. Aguard. aprovação", cls: "bg-amber-50 border-amber-200 text-amber-800" },
+                  { label: "5. Aprovada", cls: "bg-sky-50 border-sky-200 text-sky-800" },
+                  { label: "6. Em execução", cls: "bg-orange-50 border-orange-200 text-[#B8310B]" },
+                  { label: "7. Aguard. peça", cls: "bg-amber-50 border-amber-200 text-amber-800" },
+                  { label: "8. Finalizada", cls: "bg-teal-50 border-teal-200 text-teal-800" },
+                  { label: "→ Entregue (Caixa + Histórico)", cls: "bg-emerald-700 border-emerald-700 text-white" },
+                ].map((st) => (
+                  <span key={st.label} className={`rounded border px-2.5 py-1 ${st.cls}`}>
+                    {st.label}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Detalhamento completo do que inclui no ERP */}
+      {/* Todas as principais funções do PhyPass */}
       <section id="recursos" className="border-t border-slate-200 bg-[#0C0E11] py-20 text-slate-100">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#FF8559]">
-                Tudo incluído em um só lugar
+                Todas as funções do sistema
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                O que o dono da oficina e a equipe ganham usando o PhyPass
+                Tudo que o PhyPass entrega para sua oficina rodar sem improvisos
               </h2>
               <p className="mt-3 text-base text-slate-400">
-                Cada módulo foi desenhado para resolver um problema real do balcão e da oficina mecânica.
+                Cada recurso abaixo já está pronto e rodando em produção para a sua oficina usar desde o primeiro dia.
               </p>
             </div>
             <div className="hidden text-slate-600 md:block">
@@ -299,33 +336,60 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                icon: Kanban,
-                title: "Ordens de Serviço & Kanban",
+                icon: Gauge,
+                title: "Painel do Pátio ao Vivo",
                 items: [
-                  "8 etapas claras: Aberta até Finalizada e Entregue",
-                  "Arrasta e solta no Kanban ou visão em lista",
-                  "Impressão de OS e orçamento com a logo da oficina",
+                  "Conta-giros do faturamento entregue no mês",
+                  "Barras LED clicáveis por etapa no pátio hoje",
+                  "Alerta automático de peças em estoque mínimo",
+                ],
+              },
+              {
+                icon: Kanban,
+                title: "OS & Quadro Kanban",
+                items: [
+                  "Alterna entre Lista completa e Quadro Kanban",
+                  "Arrasta e solta destacando colunas válidas",
+                  "Menu rápido (···) e entrega em 1 clique",
                 ],
               },
               {
                 icon: MessageCircle,
-                title: "Orçamento Público no WhatsApp",
+                title: "Orçamento no WhatsApp",
                 items: [
-                  "Cliente aprova ou recusa sem baixar aplicativo",
-                  "Registra motivo se recusar e trava alterações após aceite",
-                  "Botão pronto para mandar comprovante de entrega",
+                  "Link exclusivo sem exigir login ou aplicativo",
+                  "Registra motivo se o cliente recusar",
+                  "Trava alterações depois de aprovado",
                 ],
               },
               {
                 icon: Barcode,
-                title: "Estoque, Scanner & Balcão (PDV)",
+                title: "Estoque, Scanner & Margem",
                 items: [
-                  "Leitor USB ou câmera do celular para bipar peças",
-                  "Entrada em lote, margem automática e lista de compras",
-                  "Venda rápida de balcão (Pix, Dinheiro, Cartão)",
+                  "Bipagem com leitor USB ou câmera do celular",
+                  "Entrada em lote e lista de compras pronta",
+                  "Cálculo automático de margem + busca por moto",
+                ],
+              },
+              {
+                icon: Zap,
+                title: "Venda de Balcão (PDV)",
+                items: [
+                  "Venda rápida de peças sem abrir OS",
+                  "Pix, Dinheiro, Crédito, Débito e Transferência",
+                  "Baixa estoque e entra direto no Financeiro",
+                ],
+              },
+              {
+                icon: Bike,
+                title: "Motos, FIPE & Fotos",
+                items: [
+                  "Cadastro integrado à tabela FIPE oficial",
+                  "Até 8 fotos por moto + capa ao lado da placa",
+                  "Histórico completo + manutenções externas",
                 ],
               },
               {
@@ -333,26 +397,17 @@ export default function LandingPage() {
                 title: "Financeiro & Despesas",
                 items: [
                   "Bruto, despesas, líquido e ticket médio por OS",
-                  "Gráfico de 6 meses e comparação com mês anterior",
-                  "Contas e categorias de despesa + relatório impresso",
+                  "Gráfico de 6 meses e comparativo mensal",
+                  "Despesas categorizadas e fechamento impresso",
                 ],
               },
               {
-                icon: Bike,
-                title: "Motos com FIPE, Fotos & Placa",
+                icon: Printer,
+                title: "Impressão, Multi-Oficina & PWA",
                 items: [
-                  "Cadastro integrado à tabela FIPE oficial de motos",
-                  "Placa no padrão Mercosul e foto da moto na listagem",
-                  "Histórico completo de todas as revisões por placa",
-                ],
-              },
-              {
-                icon: Users,
-                title: "Equipe, Perfis & Tempo Real",
-                items: [
-                  "Papéis: Proprietário, Gerente, Atendente e Mecânico",
-                  "Mecânico vê a fila sem enxergar o faturamento",
-                  "Atualização automática na tela sem apertar F5",
+                  "Impressão de OS, orçamento e financeiro com logo",
+                  "Tempo real (WebSocket) e atalhos (/, N, ?)",
+                  "Instalável como app no celular + tema claro/escuro",
                 ],
               },
             ].map((card) => {
@@ -360,13 +415,13 @@ export default function LandingPage() {
               return (
                 <div
                   key={card.title}
-                  className="rounded-lg border border-slate-800 bg-[#13161B] p-6 transition duration-200 hover:border-[#FF6B35]/60"
+                  className="rounded-lg border border-slate-800 bg-[#13161B] p-5 transition duration-200 hover:border-[#FF6B35]/60"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#FF6B35]/30 bg-[#FF6B35]/10 text-[#FF8559]">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[#FF6B35]/30 bg-[#FF6B35]/10 text-[#FF8559]">
+                    <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-white">{card.title}</h3>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-300">
+                  <h3 className="mt-3.5 text-base font-bold text-white">{card.title}</h3>
+                  <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-slate-300">
                     {card.items.map((line) => (
                       <li key={line} className="flex items-start gap-2">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B35]" />
@@ -381,7 +436,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Tour interativo por dentro do ERP */}
+      {/* Segmentos de Perfis (Dono, Mecânico-Chefe, Atendente, Mecânico/Auxiliar) */}
+      <RoleSegments />
+
+      {/* Tour interativo com telas reais do ERP */}
       <SystemShowcase />
 
       {/* Perguntas frequentes rápidas */}
@@ -403,8 +461,8 @@ export default function LandingPage() {
                 a: "Não. O PhyPass roda direto no navegador (Chrome, Edge, Safari) no PC do balcão e também pode ser instalado no celular como aplicativo (PWA).",
               },
               {
-                q: "Os mecânicos conseguem ver quanto a oficina faturou?",
-                a: "Não. O dono e o gerente veem o financeiro (com permissão configurável); mecânicos e atendentes veem apenas ordens, motos, clientes e peças.",
+                q: "O mecânico ou auxiliar consegue ver quanto a oficina faturou?",
+                a: "Não. O dono e o gerente (se autorizado pelo dono) veem o financeiro; atendente, mecânico-chefe sem permissão e mecânico/auxiliar veem só a operação.",
               },
               {
                 q: "O cliente da moto precisa criar senha para aprovar o orçamento?",
@@ -412,7 +470,7 @@ export default function LandingPage() {
               },
               {
                 q: "Como funciona a liberação do sistema para minha oficina?",
-                a: "Você fala com o Eduardo no WhatsApp ou e-mail, configuramos o ambiente exclusivo da sua oficina com nome e logo e você já começa a usar no mesmo dia.",
+                a: "Você fala com o Eduardo no WhatsApp ou e-mail, configuramos o ambiente exclusivo da sua oficina com nome, logo e perfis e você já começa a usar no mesmo dia.",
               },
             ].map((faq) => (
               <div key={faq.q} className="rounded-lg border border-slate-200 bg-[#F3F3F1] p-5">
@@ -430,7 +488,8 @@ export default function LandingPage() {
       {/* Rodapé */}
       <footer className="border-t border-slate-200 bg-[#F3F3F1] py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-600 sm:flex-row sm:px-6">
-          <span>
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-[#D83B0E]" />
             © {new Date().getFullYear()} PhyPass · ERP para Oficinas de Motos e Motopeças
           </span>
           <div className="flex items-center gap-4">

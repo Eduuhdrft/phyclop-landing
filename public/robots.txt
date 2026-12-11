@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phyclop.com.br/sitemap.xml
