@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Check, Copy, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
 import { SprocketPair } from "./WorkshopMotion";
 
 const PHONE_DISPLAY = "(11) 98239-1515";
@@ -24,7 +25,9 @@ export function ContactSection() {
 
   return (
     <section id="contato" className="border-t border-slate-200 bg-white py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+        <Calendar />
+
         <div className="relative overflow-hidden grid gap-8 rounded-2xl border border-slate-800 bg-[#0C0E11] p-6 text-slate-100 sm:p-10 lg:grid-cols-12">
           <div className="pointer-events-none absolute -top-6 right-8 opacity-15 text-slate-400">
             <SprocketPair size={140} />
