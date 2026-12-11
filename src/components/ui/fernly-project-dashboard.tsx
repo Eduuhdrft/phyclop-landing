@@ -1536,7 +1536,7 @@ function DashboardContent({
                 Passe o cursor nas barras para ver o fluxo diário
               </p>
             </div>
-            <span className="rounded-full bg-[var(--muted)] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)]">
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-[var(--muted)] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)]">
               Esta semana
             </span>
           </div>
@@ -1622,7 +1622,7 @@ function DashboardContent({
         {/* sd: Lista rápida de motos no pátio + Swirl Cronômetro */}
         <div className="fy-side">
           <section
-            style={{ boxShadow: "var(--fy-shadow)" }}
+            style={{ gridArea: "pr", boxShadow: "var(--fy-shadow)" }}
             className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4"
           >
             <div className="flex items-center justify-between mb-3">
@@ -1630,7 +1630,7 @@ function DashboardContent({
               <button
                 type="button"
                 onClick={onOpenOrderDialog}
-                className="fy-chip inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] cursor-pointer"
+                className="fy-chip inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] cursor-pointer"
               >
                 <Plus className="h-3 w-3" />
                 Nova
@@ -1653,7 +1653,7 @@ function DashboardContent({
                       {y.service}
                     </div>
                   </div>
-                  <span className="fy-mono text-[10px] font-semibold text-[var(--muted-foreground)]">
+                  <span className="fy-mono shrink-0 text-[10px] font-semibold text-[var(--muted-foreground)]">
                     {y.due === 0 ? "Hoje" : `+${y.due}d`}
                   </span>
                 </button>
@@ -1662,7 +1662,7 @@ function DashboardContent({
           </section>
 
           {/* Card Swirl de Cronômetro da Bancada */}
-          <section className="fy-swirl fy-grow flex flex-col justify-between rounded-[18px] p-5">
+          <section style={{ gridArea: "tr" }} className="fy-swirl fy-grow flex flex-col justify-between rounded-[18px] p-5">
             <div className="flex items-center justify-between">
               <span className="text-[12px] font-semibold text-white/80">Cronômetro da Rampa 2</span>
               {timerOn && (
@@ -2037,7 +2037,7 @@ function KanbanContent({
                         />
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
                         <div className="flex -space-x-1.5">
                           {card.who.map((wid) => {
                             const m = MECHANICS.find((x) => x.id === wid);
@@ -2051,7 +2051,7 @@ function KanbanContent({
                             {card.notes}
                           </span>
                           <span
-                            className={`fy-mono ${
+                            className={`fy-mono whitespace-nowrap ${
                               due.late ? "text-[var(--fy-rose)]" : "text-[var(--muted-foreground)]"
                             }`}
                           >
@@ -2060,7 +2060,7 @@ function KanbanContent({
                           <button
                             type="button"
                             onClick={() => onAdvance(card.id)}
-                            className="rounded-md bg-[var(--fy-soft)] px-2 py-0.5 font-bold text-[var(--fy-text)] hover:opacity-80 cursor-pointer"
+                            className="shrink-0 whitespace-nowrap rounded-md bg-[var(--fy-soft)] px-2 py-0.5 font-bold text-[var(--fy-text)] hover:opacity-80 cursor-pointer"
                             title="Mover para a próxima etapa"
                           >
                             Avançar →
