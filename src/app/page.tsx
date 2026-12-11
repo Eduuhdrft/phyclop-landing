@@ -15,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
+import { LiveDashboardPreview } from "@/components/LiveDashboardPreview";
 import { RoleSegments } from "@/components/RoleSegments";
 import { SystemShowcase } from "@/components/SystemShowcase";
 import { ThreeCanvas } from "@/components/ThreeCanvas";
@@ -73,6 +74,9 @@ export default function LandingPage() {
             </a>
             <a href="#perfis" className="transition hover:text-white">
               Perfis
+            </a>
+            <a href="#simulador" className="transition hover:text-white">
+              Simulador
             </a>
             <a href="#tour" className="transition hover:text-white">
               Telas reais
@@ -470,6 +474,9 @@ export default function LandingPage() {
 
       {/* Segmentos de Perfis (Dono, Mecânico-Chefe, Atendente, Mecânico/Auxiliar) */}
       <RoleSegments />
+
+      {/* Simulador interativo adaptado do dashboard fluido para o PhyPass */}
+      <LiveDashboardPreview />
 
       {/* Tour interativo com telas reais do ERP */}
       <SystemShowcase />
