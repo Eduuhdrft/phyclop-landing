@@ -246,19 +246,19 @@ export function RoleSegments() {
                 )}
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-2 gap-2">
                 {ALL_MODULES.map((mod) => {
                   const allowed = canAccessModule(activeRole.code, mod.key);
                   return (
                     <div
                       key={mod.key}
-                      className={`flex items-center justify-between rounded-md border px-3 py-2 text-xs font-medium transition ${
+                      className={`flex min-w-0 items-center justify-between gap-1.5 rounded-md border px-2.5 py-2 text-[11px] leading-tight font-medium transition sm:px-3 sm:text-xs ${
                         allowed
                           ? "border-slate-700 bg-[#13161B] text-white"
                           : "border-slate-800/70 bg-[#0C0E11] text-slate-500 opacity-60"
                       }`}
                     >
-                      <span className="truncate">{mod.name}</span>
+                      <span className="min-w-0 break-words">{mod.name}</span>
                       {allowed ? (
                         <Eye className="h-3.5 w-3.5 shrink-0 text-teal-400" />
                       ) : (

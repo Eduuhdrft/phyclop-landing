@@ -37,11 +37,11 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[#F3F3F1] text-slate-900">
       {/* Navegação superior */}
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0C0E11]/95 text-slate-100 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2.5 text-white">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+          <a href="#" className="flex shrink-0 items-center gap-2 text-white">
             <BrandLogo />
-            <span className="text-lg font-bold tracking-tight text-white">
-              PhyPass <span className="font-mono text-xs font-medium text-slate-400">ERP</span>
+            <span className="whitespace-nowrap text-base font-bold tracking-tight text-white sm:text-lg">
+              PhyPass <span className="hidden font-mono text-xs font-medium text-slate-400 sm:inline">ERP</span>
             </span>
           </a>
 
@@ -66,16 +66,16 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <a
               href={ERP_URL}
-              className="rounded-md border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:text-sm"
+              className="whitespace-nowrap rounded-md border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:px-3 sm:py-2 sm:text-sm"
             >
               Já sou cliente
             </a>
             <a
               href="#contato"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#FF6B35] px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#FF8559] sm:text-sm"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-[#FF6B35] px-2.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-[#FF8559] sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
             >
               Adquirir ERP
               <ArrowRight className="h-3.5 w-3.5" />

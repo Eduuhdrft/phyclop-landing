@@ -182,7 +182,7 @@ export function SystemShowcase() {
 
         {/* Abas dos módulos */}
         <div
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:pb-0"
           role="tablist"
           aria-label="Módulos do sistema PhyPass"
         >
@@ -196,7 +196,7 @@ export function SystemShowcase() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActive(mod.id)}
-                className={`inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-semibold transition duration-150 ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md border px-3.5 py-2 text-sm font-semibold transition duration-150 ${
                   selected
                     ? "border-[#D83B0E] bg-[#D83B0E] text-white shadow-sm"
                     : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:text-slate-950"

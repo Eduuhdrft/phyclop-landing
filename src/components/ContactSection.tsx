@@ -29,7 +29,7 @@ export function ContactSection() {
         <Calendar />
 
         <div className="relative overflow-hidden grid gap-8 rounded-2xl border border-slate-800 bg-[#0C0E11] p-6 text-slate-100 sm:p-10 lg:grid-cols-12">
-          <div className="pointer-events-none absolute -top-6 right-8 opacity-15 text-slate-400">
+          <div className="pointer-events-none absolute -top-10 -right-8 opacity-10 text-slate-400 sm:-top-6 sm:right-8 sm:opacity-15">
             <SprocketPair size={140} />
           </div>
 

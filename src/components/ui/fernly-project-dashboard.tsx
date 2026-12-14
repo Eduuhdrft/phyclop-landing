@@ -557,6 +557,7 @@ const STYLE = `
   .fy-side>.fy-grow{flex:1}
 }
 .fy-kanban{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(220px,1fr));align-items:start;overflow-x:auto;padding-bottom:6px}
+@media (max-width:639px){.fy-kanban{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch}.fy-kanban>*{flex:0 0 84%;max-width:310px;scroll-snap-align:start}}
 .fy-cal{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"month" "agenda" "next"}
 @media (min-width:768px){.fy-cal{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"month month" "agenda next"}}
 @media (min-width:1180px){.fy-cal{grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);grid-template-rows:auto 1fr;grid-template-areas:"month agenda" "month next"}}
@@ -931,11 +932,11 @@ export function FernlyDashboard({
                     setSearch(e.target.value);
                     if (e.target.value && view !== "tasks") setView("tasks");
                   }}
-                  placeholder="Buscar por placa, OS ou modelo de moto..."
+                  placeholder="Buscar placa, OS ou moto..."
                   aria-label="Buscar por placa, OS ou modelo de moto"
-                  className="fy-focus w-full rounded-[11px] border border-[var(--border)] bg-[var(--muted)] py-1.5 pl-9 pr-10 text-[13px] text-[var(--foreground)] placeholder:text-[var(--fy-faint)]"
+                  className="fy-focus w-full rounded-[11px] border border-[var(--border)] bg-[var(--muted)] py-1.5 pl-9 pr-4 text-[13px] text-[var(--foreground)] placeholder:text-[var(--fy-faint)] sm:pr-10"
                 />
-                <span className="fy-mono pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-[var(--border)] bg-[var(--card)] px-1.5 py-0.5 text-[10px] text-[var(--fy-faint)]">
+                <span className="fy-mono pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border)] bg-[var(--card)] px-1.5 py-0.5 text-[10px] text-[var(--fy-faint)] sm:inline-block">
                   /
                 </span>
               </div>
@@ -1637,10 +1638,12 @@ function DashboardContent({
                   key={y.id}
                   type="button"
                   onClick={() => onNavigate("tasks")}
-                  className="flex w-full items-center justify-between gap-2.5 rounded-[12px] p-1.5 text-left transition hover:bg-[var(--muted)] cursor-pointer"
+                  className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[12px] p-2 text-left transition hover:bg-[var(--muted)] cursor-pointer sm:flex-nowrap sm:justify-between sm:p-1.5"
                 >
-                  <PlateBadge plate={y.plate} />
-                  <div className="min-w-0 flex-1">
+                  <div className="order-1">
+                    <PlateBadge plate={y.plate} />
+                  </div>
+                  <div className="order-3 min-w-0 basis-full sm:order-2 sm:basis-auto sm:flex-1">
                     <div className="truncate text-[12px] font-semibold text-[var(--foreground)]">
                       {y.moto}
                     </div>
@@ -1648,7 +1651,7 @@ function DashboardContent({
                       {y.service}
                     </div>
                   </div>
-                  <span className="fy-mono shrink-0 text-[10px] font-semibold text-[var(--muted-foreground)]">
+                  <span className="fy-mono order-2 ml-auto shrink-0 text-[10px] font-semibold text-[var(--muted-foreground)] sm:order-3 sm:ml-0">
                     {y.due === 0 ? "Hoje" : `+${y.due}d`}
                   </span>
                 </button>
@@ -1900,8 +1903,8 @@ function KanbanContent({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-1">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="flex max-w-full items-center overflow-x-auto rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-1">
             {filters.map((f) => {
               const active = filter === f.id;
               return (
@@ -1909,7 +1912,7 @@ function KanbanContent({
                   key={f.id}
                   type="button"
                   onClick={() => onFilterChange(f.id)}
-                  className={`relative rounded-[9px] px-2.5 py-1 text-[12px] font-semibold transition cursor-pointer ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-[9px] px-2.5 py-1 text-[12px] font-semibold transition cursor-pointer ${
                     active ? "text-[var(--fy-strong)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   }`}
                 >
@@ -1929,7 +1932,7 @@ function KanbanContent({
           <button
             type="button"
             onClick={onOpenNew}
-            className="fy-focus fy-primary inline-flex items-center gap-1.5 rounded-[12px] px-3 py-2 text-[12px] font-semibold cursor-pointer"
+            className="fy-focus fy-primary inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] px-3 py-2 text-[12px] font-semibold cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Nova OS
