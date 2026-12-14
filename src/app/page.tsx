@@ -191,8 +191,12 @@ export default function LandingPage() {
                 </div>
                 <a
                   href="#tour"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
+                  className="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white ring-2 ring-emerald-400/50 shadow-[0_0_20px_rgba(16,185,129,0.4)] transition hover:bg-emerald-500"
                 >
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                  </span>
                   Ver telas reais →
                 </a>
               </div>
