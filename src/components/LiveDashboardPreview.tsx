@@ -29,8 +29,8 @@ export function LiveDashboardPreview() {
           <FernlyDashboard
             theme="light"
             accent="#D83B0E"
-            workspaceName="PhyPass Oficina"
-            userName="Eduardo · Gerente"
+            workspaceName="Apex Moto Garage"
+            userName="Marcos · Gerente"
           />
         </div>
       </div>

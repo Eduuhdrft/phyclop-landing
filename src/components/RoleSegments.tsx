@@ -13,7 +13,7 @@ interface WorkshopMember extends Member {
 const TEAM_MEMBERS: WorkshopMember[] = [
   {
     id: "owner",
-    name: "Eduardo Silva",
+    name: "Marcos Oliveira",
     roleTag: "Dono",
     email: "dono@suaoficina.com.br",
     avatar: "/avatars/owner.svg",
@@ -241,7 +241,7 @@ export function RoleSegments() {
                   >
                     {managerFinanceOpen
                       ? "Financeiro liberado: SIM"
-                      : "Liberar Financeiro (teste)"}
+                      : "Simular liberação do Financeiro"}
                   </button>
                 )}
               </div>

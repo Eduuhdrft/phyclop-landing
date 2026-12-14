@@ -322,7 +322,7 @@ const SEED_BENCH_TEAM: BenchMember[] = [
 
 const EVENTS: CalEvent[] = [
   { d: 0, from: "09:30", to: "11:00", title: "Entrega Ninja 400 · Revisão 15k", plate: "PQR2S34", kind: "entrega", who: ["cm", "jr"] },
-  { d: 0, from: "15:00", to: "16:30", title: "Entrega Honda CB 500F · Eduardo", plate: "BRA2E19", kind: "entrega", who: ["cm"] },
+  { d: 0, from: "15:00", to: "16:30", title: "Entrega Honda CB 500F · Rafael", plate: "BRA2E19", kind: "entrega", who: ["cm"] },
   { d: 1, from: "10:00", to: "11:30", title: "Teste de rodagem MT-07", plate: "FGH4J56", kind: "revisao", who: ["rs", "cm"] },
   { d: 1, from: "14:00", to: "15:00", title: "Retorno cliente Suzuki V-Strom", plate: "RST6U91", kind: "retorno", who: ["la", "jr"] },
   { d: 2, from: "08:30", to: "09:30", title: "Recebimento pedido estator Honda", plate: "KLM7N89", kind: "pecas", who: ["la"] },
@@ -638,8 +638,8 @@ function PhyPassMark() {
 
 export function FernlyDashboard({
   accent: initialAccent = "#D83B0E",
-  workspaceName = "PhyPass Oficina",
-  userName = "Eduardo · Gerente",
+  workspaceName = "Apex Moto Garage",
+  userName = "Marcos · Gerente",
   theme: initialTheme = "light",
   className = "",
 }: FernlyDashboardProps) {
@@ -865,8 +865,15 @@ export function FernlyDashboard({
               >
                 {NAV_GROUPS.map((group) => (
                   <div key={group.id} className="w-full">
-                    <div className="px-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--fy-faint)]">
-                      {group.label}
+                    <div className="flex items-center justify-between px-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--fy-faint)]">
+                        {group.label}
+                      </span>
+                      {group.id === "menu" && (
+                        <span className="hidden text-[9px] font-medium text-[var(--fy-faint)] lg:inline">
+                          passe o mouse
+                        </span>
+                      )}
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
                       {group.items.map((item) => {
@@ -879,8 +886,8 @@ export function FernlyDashboard({
                             label={item.id === "tasks" ? `Ordens (${stats.open})` : item.label}
                             className={
                               active
-                                ? "bg-[var(--fy-soft)] text-[var(--fy-strong)] font-semibold ring-1 ring-[var(--fy-line)]/25"
-                                : ""
+                                ? "border border-[var(--fy-line)]/45 bg-[var(--fy-soft)] text-[var(--fy-strong)] font-semibold shadow-sm"
+                                : "border border-[var(--border)] bg-[var(--muted)]/90 text-[var(--foreground)]/80 hover:border-[var(--fy-600)]/55 hover:bg-[var(--fy-soft)]/70"
                             }
                           />
                         );
@@ -1595,7 +1602,7 @@ function DashboardContent({
             </p>
             <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
               <Clock className="h-3.5 w-3.5 text-[var(--fy-700)]" />
-              Retirada prevista às 16h30 · Eduardo
+              Retirada prevista às 16h30 · Rafael Costa
             </p>
           </div>
 

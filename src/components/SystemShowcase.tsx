@@ -10,10 +10,11 @@ import {
   Kanban,
   MessageSquareCheck,
   TrendingUp,
+  Users,
   X,
 } from "lucide-react";
 
-type ModuleId = "painel" | "kanban" | "orcamento" | "estoque" | "financeiro" | "motos";
+type ModuleId = "painel" | "kanban" | "clientes" | "orcamento" | "estoque" | "financeiro" | "motos";
 
 interface ModuleTab {
   id: ModuleId;
@@ -36,14 +37,14 @@ const MODULES: ModuleTab[] = [
     routeLabel: "phy.phyclop.com.br/painel",
     title: "Saiba quantas motos estão no pátio agora e quanto já entrou no mês",
     summary:
-      "Logo ao abrir o sistema, o dono vê o conta-giros de faturamento do mês e as 8 etapas do pátio em barras LED — clicando em qualquer etapa, você abre direto as ordens filtradas.",
+      "Novo layout Bento com menu recolhível IconBar à esquerda, conta-giros de faturamento do mês, anel Swirl de conclusão e as 8 etapas do pátio em barras LED clicáveis.",
     points: [
       "Mostrador de faturamento mensal visível só para dono/gerente",
-      "Barras LED clicáveis: Aberta, Diagnóstico, Aguardando peça, Em execução e Finalizada",
-      "Alerta na hora quando alguma peça atinge o estoque mínimo",
+      "Menu lateral em pílulas IconBar que expandem ao passar o mouse",
+      "Barras LED clicáveis, cards Bento com fotos das motos e alertas de estoque",
     ],
     image: "/screens/painel.png",
-    imageAlt: "Tela real do Painel inicial do PhyPass ERP",
+    imageAlt: "Tela real do Painel inicial atualizado do PhyPass ERP",
     icon: Gauge,
   },
   {
@@ -51,21 +52,38 @@ const MODULES: ModuleTab[] = [
     badge: "02 · Fluxo da bancada",
     label: "Quadro Kanban",
     routeLabel: "phy.phyclop.com.br/ordens",
-    title: "Arraste cada moto pelas etapas sem perder o controle no balcão",
+    title: "Arraste cada moto com foto pelas etapas sem perder o controle no balcão",
     summary:
-      "Alterne entre Lista e Quadro Kanban com 1 clique. Cada cartão traz o número da OS, placa no padrão Mercosul, modelo da moto, mecânico responsável e valor total.",
+      "Alterne entre Lista e Quadro Kanban com 1 clique. Cada cartão traz a foto real da moto, número da OS, placa no padrão Mercosul, mecânico responsável e valor total.",
     points: [
+      "Miniatura da moto direto no cartão para identificação visual rápida na bancada",
       "Destaque automático das etapas permitidas ao arrastar o cartão",
       "Atualização em tempo real: moveu no balcão, atualiza na TV da oficina",
-      "Botão direto de entrega na coluna Finalizada",
     ],
     image: "/screens/kanban.png",
-    imageAlt: "Tela real do Quadro Kanban de Ordens de Serviço do PhyPass ERP",
+    imageAlt: "Tela real do Quadro Kanban de Ordens de Serviço com fotos das motos no PhyPass ERP",
     icon: Kanban,
   },
   {
+    id: "clientes",
+    badge: "03 · Clientes & Garagem",
+    label: "Clientes & Motos",
+    routeLabel: "phy.phyclop.com.br/clientes",
+    title: "Veja na hora quais motos pertencem a cada cliente com placa e foto",
+    summary:
+      "Na lista de clientes e na ficha individual, cada proprietário exibe os chips de todas as suas motos com miniatura, modelo e placa Mercosul clicável.",
+    points: [
+      "Coluna direta com foto e placa de todas as motos do cliente na listagem",
+      "Busca inteligente por nome, CPF/CNPJ, telefone, placa ou modelo da moto",
+      "Cadastro rápido de nova moto já vinculado ao cliente na ficha",
+    ],
+    image: "/screens/clientes.png",
+    imageAlt: "Tela real da listagem de Clientes com as motos de cada proprietário no PhyPass ERP",
+    icon: Users,
+  },
+  {
     id: "orcamento",
-    badge: "03 · Aprovação rápida",
+    badge: "04 · Aprovação rápida",
     label: "OS e Orçamento",
     routeLabel: "phy.phyclop.com.br/ordens/detalhe",
     title: "Monte a OS, baixe peças na hora e envie o orçamento para aprovação no WhatsApp",
@@ -82,7 +100,7 @@ const MODULES: ModuleTab[] = [
   },
   {
     id: "estoque",
-    badge: "04 · Peças & Balcão",
+    badge: "05 · Peças & Balcão",
     label: "Estoque, Scanner e PDV",
     routeLabel: "phy.phyclop.com.br/pecas",
     title: "Bipe o código de barras no balcão, controle margem e faça venda rápida sem abrir OS",
@@ -99,7 +117,7 @@ const MODULES: ModuleTab[] = [
   },
   {
     id: "financeiro",
-    badge: "05 · Caixa real",
+    badge: "06 · Caixa real",
     label: "Financeiro e Despesas",
     routeLabel: "phy.phyclop.com.br/financeiro",
     title: "Faturamento bruto, despesas e lucro líquido mês a mês sem planilha paralela",
@@ -116,10 +134,10 @@ const MODULES: ModuleTab[] = [
   },
   {
     id: "motos",
-    badge: "06 · Prontuário da moto",
+    badge: "07 · Prontuário da moto",
     label: "Motos & Histórico",
     routeLabel: "phy.phyclop.com.br/veiculos",
-    title: "Foto da moto, tabela FIPE integrada e histórico completo por placa",
+    title: "Foto real da moto, tabela FIPE integrada e histórico completo por placa",
     summary:
       "Cadastre a moto usando a tabela FIPE oficial para não ter erro de modelo, anexe fotos da entrada e consulte todas as revisões e trocas feitas nela em segundos.",
     points: [
