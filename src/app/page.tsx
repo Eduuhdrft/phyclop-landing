@@ -108,8 +108,12 @@ export default function LandingPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="#tour"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#FF6B35] px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-[#FF8559]"
+                className="animate-cta-pulse inline-flex items-center justify-center gap-2.5 rounded-md bg-[#FF6B35] px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-[#FF8559]"
               >
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-slate-950 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-slate-950" />
+                </span>
                 Ver telas reais do sistema
                 <ArrowRight className="h-4 w-4" />
               </a>

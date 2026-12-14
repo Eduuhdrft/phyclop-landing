@@ -166,17 +166,30 @@ export function SystemShowcase() {
   }, [zoomed]);
 
   return (
-    <section id="tour" className="border-t border-slate-200 bg-[#F3F3F1] py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section
+      id="tour"
+      className="relative overflow-hidden border-y border-[#FF6B35]/35 bg-[#0C0E11] py-20 text-slate-100"
+    >
+      {/* Brilho focal suave atrás das telas reais */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(255,107,53,0.18),transparent_68%)]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D83B0E]">
-            Telas reais do sistema
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6B35]/50 bg-[#FF6B35]/15 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#FF8559]">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF6B35] opacity-85" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF6B35]" />
+            </span>
+            Telas reais do sistema em funcionamento
           </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            Veja como o PhyPass ERP é por dentro
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Veja como o <span className="text-[#FF6B35]">PhyPass ERP</span> é por dentro
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Clique nos módulos abaixo para ver as telas reais do sistema em funcionamento — clique na imagem para ampliar.
+          <p className="mt-3 text-base text-slate-300">
+            Alterne os módulos abaixo para inspecionar cada tela real da oficina — clique na imagem para ampliar em tela cheia.
           </p>
         </div>
 
@@ -196,10 +209,10 @@ export function SystemShowcase() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActive(mod.id)}
-                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md border px-3.5 py-2 text-sm font-semibold transition duration-150 ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md border px-3.5 py-2 text-sm font-semibold transition duration-150 cursor-pointer ${
                   selected
-                    ? "border-[#D83B0E] bg-[#D83B0E] text-white shadow-sm"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:text-slate-950"
+                    ? "border-[#FF6B35] bg-[#FF6B35] text-slate-950 shadow-[0_0_20px_rgba(255,107,53,0.35)]"
+                    : "border-slate-700 bg-[#13161B] text-slate-300 hover:border-[#FF6B35]/60 hover:text-white"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -209,49 +222,52 @@ export function SystemShowcase() {
           })}
         </div>
 
-        {/* Conteúdo didático + Print real do sistema */}
+        {/* Conteúdo didático + Print real do sistema com destaque pulsante */}
         <div
           key={active}
-          className="animate-tab-in mt-6 grid items-stretch gap-6 rounded-xl border border-slate-300 bg-white p-5 sm:p-8 lg:grid-cols-12"
+          className="animate-tab-in mt-6 grid items-stretch gap-6 rounded-2xl border border-slate-800 bg-[#13161B]/95 p-5 shadow-2xl sm:p-8 lg:grid-cols-12"
         >
           <div className="flex flex-col justify-between lg:col-span-4">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#D83B0E]">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#FF8559]">
                 {current.badge}
               </span>
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">
+              <h3 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">
                 {current.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 {current.summary}
               </p>
 
               <ul className="mt-5 space-y-2.5">
                 {current.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-800">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E]" />
+                  <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-200">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500">
+            <div className="mt-6 border-t border-slate-800 pt-4 text-xs text-slate-400">
               Funciona no computador do balcão, tablet ou celular (PWA instalável) com tema claro e escuro.
             </div>
           </div>
 
-          {/* Janela com print real do ERP */}
-          <div className="flex flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0C0E11] lg:col-span-8">
-            <div className="flex items-center justify-between border-b border-slate-800 px-3.5 py-2.5 text-slate-300">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF6B35]" />
+          {/* Janela em destaque pulsante com o print real do ERP */}
+          <div className="animate-showcase-pulse flex flex-col overflow-hidden rounded-xl border-2 border-[#FF6B35]/75 bg-[#090B0E] lg:col-span-8">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-[#0F1216] px-3.5 py-2.5 text-slate-200">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF6B35] opacity-80" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF6B35]" />
+                </span>
                 <span className="truncate font-mono text-xs">{current.routeLabel}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setZoomed(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded border border-slate-700 bg-[#13161B] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-[#FF6B35] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded border border-[#FF6B35]/60 bg-[#FF6B35]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FF8559] transition hover:bg-[#FF6B35] hover:text-slate-950 cursor-pointer"
               >
                 <Expand className="h-3 w-3" />
                 Ampliar tela
@@ -269,6 +285,10 @@ export function SystemShowcase() {
                 alt={current.imageAlt}
                 className="block h-auto w-full object-cover transition duration-300 group-hover:scale-[1.01]"
               />
+              <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0C0E11]/85 px-3 py-1 font-mono text-[11px] font-semibold text-white shadow-lg backdrop-blur-xs">
+                <Expand className="h-3 w-3 text-[#FF8559]" />
+                Clique para ampliar
+              </span>
             </button>
           </div>
         </div>
