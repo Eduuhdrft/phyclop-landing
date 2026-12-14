@@ -51,6 +51,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { IconBar, IconBarItem } from "@/components/ui/icon-bar";
+import { PhyPassLogo } from "@/components/ui/phypass-logo";
 
 /* ------------------------------------------------------------------ types */
 
@@ -625,11 +626,8 @@ function AvatarBadge({ person, size = 24 }: { person: Mechanic; size?: number })
 
 function PhyPassMark() {
   return (
-    <span
-      className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-white shadow-sm"
-      style={{ background: "linear-gradient(135deg, var(--fy-700), var(--fy-950))" }}
-    >
-      <Bike className="h-4 w-4" />
+    <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#0C0E11] text-white shadow-sm">
+      <PhyPassLogo size={22} dotColor="#FF6B35" />
     </span>
   );
 }

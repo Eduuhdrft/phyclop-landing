@@ -8,6 +8,7 @@
 // No dependencies, no assets. React is the only import.
 
 import React from "react"
+import { PhyPassLogo } from "./phypass-logo"
 
 export type InkFeatureCopy = { title: string; description: string }
 export type InkFeatures = {
@@ -236,12 +237,7 @@ function Title({ text, className = "ib-h2", as = "h2" }: { text: string; classNa
 }
 
 function Mark({ size = 18 }: { size?: number }) {
-  // the brand glyph: a folded N
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 21V3h4.2l9.6 12.2V3H21v18h-4.2L7.2 8.8V21z" fill="currentColor" />
-    </svg>
-  )
+  return <PhyPassLogo size={size} dotColor="#D83B0E" />
 }
 
 /* drawn portraits — greyscale, so they sit in the palette */

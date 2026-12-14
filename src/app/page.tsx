@@ -20,6 +20,7 @@ import { RoleSegments } from "@/components/RoleSegments";
 import { SystemShowcase } from "@/components/SystemShowcase";
 import { ThreeCanvas } from "@/components/ThreeCanvas";
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
+import { PhyPassLogo } from "@/components/ui/phypass-logo";
 import { MotoJourneyTrack, SprocketPair } from "@/components/WorkshopMotion";
 
 const ERP_URL = "https://phy.phyclop.com.br";
@@ -28,28 +29,7 @@ const WHATSAPP_URL =
   encodeURIComponent("Olá Eduardo! Quero adquirir o PhyPass ERP para a minha oficina de motos.");
 
 function BrandLogo() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" strokeWidth="2" />
-      <circle cx="9.2" cy="21" r="3.5" stroke="currentColor" strokeWidth="2" />
-      <circle cx="22.8" cy="21" r="3.5" stroke="currentColor" strokeWidth="2" />
-      <path
-        d="M9.2 21L12.5 14.5H17.8L19.6 11.2H22.2M18.2 11.2L22.8 21"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12.2 14.5L15.4 11.8H19L17 15.2H13.5Z"
-        fill="currentColor"
-        fillOpacity="0.25"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <PhyPassLogo size={34} dotColor="#FF6B35" />;
 }
 
 export default function LandingPage() {
@@ -58,7 +38,7 @@ export default function LandingPage() {
       {/* Navegação superior */}
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0C0E11]/95 text-slate-100 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2.5 text-[#FF6B35]">
+          <a href="#" className="flex items-center gap-2.5 text-white">
             <BrandLogo />
             <span className="text-lg font-bold tracking-tight text-white">
               PhyPass <span className="font-mono text-xs font-medium text-slate-400">ERP</span>
@@ -527,8 +507,8 @@ export default function LandingPage() {
       {/* Rodapé */}
       <footer className="border-t border-slate-200 bg-[#F3F3F1] py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-600 sm:flex-row sm:px-6">
-          <span className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#D83B0E]" />
+          <span className="flex items-center gap-2 font-medium text-slate-800">
+            <PhyPassLogo size={20} dotColor="#D83B0E" />
             © {new Date().getFullYear()} PhyPass · ERP para Oficinas de Motos e Motopeças
           </span>
           <div className="flex items-center gap-4">
