@@ -1392,7 +1392,7 @@ function DashboardContent({
             Painel do Pátio
           </h2>
           <p className="text-[13px] text-[var(--muted-foreground)]">
-            Acompanhe ordens ativas, entregas do dia e produtividade das rampas.
+            Acompanhe ordens ativas, entregas do dia e produtividade dos boxes.
           </p>
         </div>
 
@@ -1438,7 +1438,7 @@ function DashboardContent({
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-white/85">
             <span className="rounded-md bg-white/18 px-1.5 py-0.5 font-semibold">Ao vivo</span>
-            <span>Motos no pátio hoje</span>
+            <span>Veículos no pátio hoje</span>
           </div>
         </motion.button>
 
@@ -1488,9 +1488,9 @@ function DashboardContent({
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
             <span className="rounded-md bg-[var(--fy-soft)] px-1.5 py-0.5 font-semibold text-[var(--fy-text)]">
-              Na rampa
+              No box
             </span>
-            <span>Bancadas ativas</span>
+            <span>Boxes ativos</span>
           </div>
         </motion.button>
 
@@ -1659,10 +1659,10 @@ function DashboardContent({
             </div>
           </section>
 
-          {/* Card Swirl de Cronômetro da Bancada */}
+          {/* Card Swirl de Cronômetro do Box */}
           <section style={{ gridArea: "tr" }} className="fy-swirl fy-grow flex flex-col justify-between rounded-[18px] p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold text-white/80">Cronômetro da Rampa 2</span>
+              <span className="text-[12px] font-semibold text-white/80">Cronômetro do Box 2</span>
               {timerOn && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -1675,7 +1675,7 @@ function DashboardContent({
               <div className="fy-mono text-[32px] font-bold tracking-tight text-white">
                 {hms(elapsed)}
               </div>
-              <p className="text-[11px] text-white/75">OS #1485 · Yamaha MT-07 (Embreagem)</p>
+              <p className="text-[11px] text-white/75">OS #1485 · Volvo FH 540 (Freios)</p>
             </div>
 
             <div className="flex items-center gap-2">
@@ -1726,7 +1726,7 @@ function DashboardContent({
                 m.state === "done"
                   ? { txt: "Finalizada", cls: "bg-[var(--fy-teal-bg)] text-[var(--fy-teal)]" }
                   : m.state === "prog"
-                  ? { txt: "Na rampa", cls: "bg-[var(--fy-soft)] text-[var(--fy-text)]" }
+                  ? { txt: "No box", cls: "bg-[var(--fy-soft)] text-[var(--fy-text)]" }
                   : { txt: "Aguardando", cls: "bg-[var(--fy-amber-bg)] text-[var(--fy-amber)]" };
               return (
                 <div
@@ -1832,7 +1832,7 @@ function DashboardContent({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--fy-600)]" />
-              Na rampa ({stats.prog})
+              No box ({stats.prog})
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="fy-hatch inline-block h-2.5 w-2.5 rounded-full" />
@@ -2424,7 +2424,7 @@ function TeamContent({
               onClick={() => onCycle(m.id)}
               className="fy-ghost shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer"
             >
-              {m.state === "done" ? "Concluída" : m.state === "prog" ? "Na rampa" : "Aguardando"}
+              {m.state === "done" ? "Concluída" : m.state === "prog" ? "No box" : "Aguardando"}
             </button>
           </div>
         ))}
