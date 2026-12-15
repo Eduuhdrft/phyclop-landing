@@ -15,9 +15,10 @@ export function LiveDashboardPreview() {
               Teste a fluidez do painel PhyPass direto aqui no navegador
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Clique nos cartões, arraste ou avance uma moto no <strong className="text-slate-900">Kanban</strong>,
-              inicie o cronômetro da rampa, navegue pela <strong className="text-slate-900">Agenda de Entregas</strong>{" "}
-              e alterne tema claro/escuro em <strong className="text-slate-900">Aparência</strong>.
+              Clique nos cartões, arraste ou avance um veículo (moto, carro ou caminhão) no{" "}
+              <strong className="text-slate-900">Kanban</strong>, inicie o cronômetro do box/rampa,
+              navegue pela <strong className="text-slate-900">Agenda de Entregas</strong> e alterne
+              tema claro/escuro em <strong className="text-slate-900">Aparência</strong>.
             </p>
           </div>
           <span className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-slate-700">
@@ -29,7 +30,7 @@ export function LiveDashboardPreview() {
           <FernlyDashboard
             theme="light"
             accent="#D83B0E"
-            workspaceName="Apex Moto Garage"
+            workspaceName="Apex Auto, Moto & Diesel"
             userName="Marcos · Gerente"
           />
         </div>

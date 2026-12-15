@@ -10,7 +10,7 @@ const PHONE_RAW = "11982391515";
 const EMAIL = "eduardo.mlj@hotmail.com";
 const WHATSAPP_URL =
   "https://wa.me/5511982391515?text=" +
-  encodeURIComponent("Olá Eduardo! Quero adquirir o PhyPass ERP para a minha oficina de motos.");
+  encodeURIComponent("Olá Eduardo! Quero adquirir o PhyPass ERP para a minha oficina.");
 const ERP_URL = "https://phy.phyclop.com.br";
 
 export function ContactSection() {

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   Barcode,
-  Bike,
+  Car,
   CheckCircle2,
   Expand,
   Gauge,
@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 
-type ModuleId = "painel" | "kanban" | "clientes" | "orcamento" | "estoque" | "financeiro" | "motos";
+type ModuleId = "painel" | "kanban" | "clientes" | "orcamento" | "estoque" | "financeiro" | "veiculos";
 
 interface ModuleTab {
   id: ModuleId;
@@ -35,13 +35,13 @@ const MODULES: ModuleTab[] = [
     badge: "01 · Visão ao vivo",
     label: "Painel do Pátio",
     routeLabel: "phy.phyclop.com.br/painel",
-    title: "Saiba quantas motos estão no pátio agora e quanto já entrou no mês",
+    title: "Saiba quantos veículos estão no pátio agora e quanto já entrou no mês",
     summary:
-      "Novo layout Bento com menu recolhível IconBar à esquerda, conta-giros de faturamento do mês, anel Swirl de conclusão e as 8 etapas do pátio em barras LED clicáveis.",
+      "Layout Bento com menu recolhível IconBar à esquerda, conta-giros de faturamento do mês, anel de conclusão e as 8 etapas do pátio em barras LED clicáveis.",
     points: [
       "Mostrador de faturamento mensal visível só para dono/gerente",
       "Menu lateral em pílulas IconBar que expandem ao passar o mouse",
-      "Barras LED clicáveis, cards Bento com fotos das motos e alertas de estoque",
+      "Barras LED clicáveis, cards com fotos dos veículos e alertas de estoque",
     ],
     image: "/screens/painel.webp",
     imageAlt: "Tela real do Painel inicial atualizado do PhyPass ERP",
@@ -49,36 +49,36 @@ const MODULES: ModuleTab[] = [
   },
   {
     id: "kanban",
-    badge: "02 · Fluxo da bancada",
+    badge: "02 · Fluxo do pátio",
     label: "Quadro Kanban",
     routeLabel: "phy.phyclop.com.br/ordens",
-    title: "Arraste cada moto com foto pelas etapas sem perder o controle no balcão",
+    title: "Arraste cada OS com foto pelas etapas sem perder o controle no balcão",
     summary:
-      "Alterne entre Lista e Quadro Kanban com 1 clique. Cada cartão traz a foto real da moto, número da OS, placa no padrão Mercosul, mecânico responsável e valor total.",
+      "Alterne entre Lista e Quadro Kanban com 1 clique. Cada cartão traz a foto real do veículo, número da OS, placa no padrão Mercosul, mecânico responsável e valor total.",
     points: [
-      "Miniatura da moto direto no cartão para identificação visual rápida na bancada",
+      "Miniatura do veículo direto no cartão para identificação visual rápida no box",
       "Destaque automático das etapas permitidas ao arrastar o cartão",
       "Atualização em tempo real: moveu no balcão, atualiza na TV da oficina",
     ],
     image: "/screens/kanban.webp",
-    imageAlt: "Tela real do Quadro Kanban de Ordens de Serviço com fotos das motos no PhyPass ERP",
+    imageAlt: "Tela real do Quadro Kanban de Ordens de Serviço no PhyPass ERP",
     icon: Kanban,
   },
   {
     id: "clientes",
     badge: "03 · Clientes & Garagem",
-    label: "Clientes & Motos",
+    label: "Clientes & Veículos",
     routeLabel: "phy.phyclop.com.br/clientes",
-    title: "Veja na hora quais motos pertencem a cada cliente com placa e foto",
+    title: "Veja na hora quais veículos pertencem a cada cliente com placa e foto",
     summary:
-      "Na lista de clientes e na ficha individual, cada proprietário exibe os chips de todas as suas motos com miniatura, modelo e placa Mercosul clicável.",
+      "Na lista de clientes e na ficha individual, cada proprietário exibe os chips de todos os seus veículos (motos, carros ou frota) com miniatura, modelo e placa Mercosul clicável.",
     points: [
-      "Coluna direta com foto e placa de todas as motos do cliente na listagem",
-      "Busca inteligente por nome, CPF/CNPJ, telefone, placa ou modelo da moto",
-      "Cadastro rápido de nova moto já vinculado ao cliente na ficha",
+      "Coluna direta com foto e placa de todos os veículos do cliente na listagem",
+      "Busca inteligente por nome, CPF/CNPJ, telefone, placa ou modelo",
+      "Cadastro rápido de novo veículo já vinculado ao cliente na ficha",
     ],
     image: "/screens/clientes.webp",
-    imageAlt: "Tela real da listagem de Clientes com as motos de cada proprietário no PhyPass ERP",
+    imageAlt: "Tela real da listagem de Clientes com os veículos de cada proprietário no PhyPass ERP",
     icon: Users,
   },
   {
@@ -105,7 +105,7 @@ const MODULES: ModuleTab[] = [
     routeLabel: "phy.phyclop.com.br/pecas",
     title: "Bipe o código de barras no balcão, controle margem e faça venda rápida sem abrir OS",
     summary:
-      "Use leitor USB ou a própria câmera do celular para dar entrada em lote, consultar preço ou fazer venda de balcão (PDV) — com busca por compatibilidade de modelo de moto.",
+      "Use leitor USB ou a própria câmera do celular para dar entrada em lote, consultar preço ou fazer venda de balcão (PDV) — com busca por compatibilidade de veículo.",
     points: [
       "Leitura contínua para entrada de caixa fechada de peças",
       "Cálculo automático de margem de lucro sobre custo e preço de venda",
@@ -122,7 +122,7 @@ const MODULES: ModuleTab[] = [
     routeLabel: "phy.phyclop.com.br/financeiro",
     title: "Faturamento bruto, despesas e lucro líquido mês a mês sem planilha paralela",
     summary:
-      "Todo serviço entregue e toda venda no balcão somam no bruto automaticamente. Lance aluguel, luz, folha e compras por categoria para enxergar a margem real da oficina.",
+      "Todo serviço entregue e toda venda no balcão somam no bruto automaticamente. Lance custos fixos, variáveis e compras por categoria para enxergar a margem real da oficina.",
     points: [
       "Comparação automática com o mês anterior e gráfico de 6 meses",
       "Relatório pronto para impressão mensal ou anual",
@@ -133,21 +133,21 @@ const MODULES: ModuleTab[] = [
     icon: TrendingUp,
   },
   {
-    id: "motos",
-    badge: "07 · Prontuário da moto",
-    label: "Motos & Histórico",
+    id: "veiculos",
+    badge: "07 · Prontuário + FIPE",
+    label: "Veículos & Histórico",
     routeLabel: "phy.phyclop.com.br/veiculos",
-    title: "Foto real da moto, tabela FIPE integrada e histórico completo por placa",
+    title: "Tabela FIPE oficial para Motos, Carros e Caminhões + histórico completo por placa",
     summary:
-      "Cadastre a moto usando a tabela FIPE oficial para não ter erro de modelo, anexe fotos da entrada e consulte todas as revisões e trocas feitas nela em segundos.",
+      "Cadastre motos, carros ou caminhões direto pela tabela FIPE oficial sem erro de modelo, anexe fotos da entrada e consulte todas as revisões em segundos.",
     points: [
-      "Miniatura da foto da moto ao lado da placa Mercosul na listagem",
+      "Miniatura do veículo ao lado da placa Mercosul na listagem",
       "Linha do tempo com OS internas e manutenções externas lançadas",
       "Impressão limpa de OS e orçamento com a logo da sua oficina",
     ],
     image: "/screens/motos.webp",
-    imageAlt: "Tela real da listagem de Motos com foto e placa Mercosul no PhyPass ERP",
-    icon: Bike,
+    imageAlt: "Tela real do cadastro de Veículos com foto, FIPE e placa Mercosul no PhyPass ERP",
+    icon: Car,
   },
 ];
 

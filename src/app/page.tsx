@@ -1,32 +1,28 @@
 import {
   ArrowRight,
   Barcode,
-  Bike,
-  CheckCircle2,
+  Car,
   ClipboardCheck,
   Gauge,
   Kanban,
   MessageCircle,
   Printer,
-  ShieldCheck,
   Smartphone,
   TrendingUp,
   Wrench,
   Zap,
 } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
+import { HeroShowcase } from "@/components/HeroShowcase";
 import { LiveDashboardPreview } from "@/components/LiveDashboardPreview";
 import { RoleSegments } from "@/components/RoleSegments";
 import { SystemShowcase } from "@/components/SystemShowcase";
 import { ThreeCanvas } from "@/components/ThreeCanvas";
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import { PhyPassLogo } from "@/components/ui/phypass-logo";
-import { MotoJourneyTrack, SprocketPair } from "@/components/WorkshopMotion";
+import { SprocketPair, VehicleJourneyTrack } from "@/components/WorkshopMotion";
 
 const ERP_URL = "https://phy.phyclop.com.br";
-const WHATSAPP_URL =
-  "https://wa.me/5511982391515?text=" +
-  encodeURIComponent("Olá Eduardo! Quero adquirir o PhyPass ERP para a minha oficina de motos.");
 
 function BrandLogo() {
   return <PhyPassLogo size={34} dotColor="#FF6B35" />;
@@ -84,128 +80,13 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero com fundo Three.js */}
+      {/* Hero com fundo Three.js + seletor Motos / Carros / Caminhões */}
       <section className="relative overflow-hidden bg-[#0C0E11] py-16 text-slate-100 sm:py-24">
         <ThreeCanvas />
-
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded border border-[#FF6B35]/40 bg-[#FF6B35]/10 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#FF8559]">
-              Feito para oficinas de motos e motopeças
-            </span>
-
-            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
-              Controle a oficina inteira pela{" "}
-              <span className="text-[#FF6B35]">placa da moto</span> — do balcão ao elevador.
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Ordens de serviço em Quadro Kanban, aprovação de orçamento no WhatsApp sem senha,
-              leitor de código de barras, venda rápida de balcão (PDV), perfis separados para equipe
-              e financeiro completo no verde.
-            </p>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#tour"
-                className="animate-cta-pulse inline-flex items-center justify-center gap-2.5 rounded-md bg-[#FF6B35] px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-[#FF8559]"
-              >
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-slate-950 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-slate-950" />
-                </span>
-                Ver telas reais do sistema
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-700 bg-[#13161B]/90 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#FF6B35]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#FF6B35]" />
-                Falar no WhatsApp · (11) 98239-1515
-              </a>
-            </div>
-
-            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-teal-400" />
-                Ativação personalizada com sua logo
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-teal-400" />
-                Perfis para Dono, Chefe, Atendente e Mecânico
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-teal-400" />
-                PC, Tablet e Celular (PWA)
-              </span>
-            </div>
-          </div>
-
-          {/* Cartão-amostra do produto */}
-          <div className="lg:col-span-5">
-            <div className="rounded-xl border border-slate-800 bg-[#13161B]/95 p-5 shadow-2xl backdrop-blur">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex flex-col overflow-hidden rounded border border-slate-700 bg-white leading-none">
-                    <span className="flex h-[6px] items-center justify-center bg-blue-700 text-[4.5px] font-bold tracking-widest text-white">
-                      BRASIL
-                    </span>
-                    <span className="px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-slate-950">
-                      ABC1D23
-                    </span>
-                  </span>
-                  <div>
-                    <p className="font-mono text-xs font-bold text-[#FF6B35]">OS #1042</p>
-                    <p className="text-sm font-bold text-white">Honda CB 500F</p>
-                  </div>
-                </div>
-                <span className="rounded bg-amber-950/80 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
-                  Aguardando aprovação
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-2.5 text-sm text-slate-300">
-                <div className="flex justify-between">
-                  <span>Revisão completa + regulagem de válvulas</span>
-                  <span className="font-mono font-semibold text-white">R$ 480,00</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Óleo Motul 5100 + Filtro original</span>
-                  <span className="font-mono font-semibold text-white">R$ 265,00</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Pastilha dianteira sinterizada</span>
-                  <span className="font-mono font-semibold text-white">R$ 195,00</span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3.5">
-                <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-slate-400">
-                    Total da OS
-                  </span>
-                  <span className="font-mono text-lg font-bold text-white">R$ 940,00</span>
-                </div>
-                <a
-                  href="#tour"
-                  className="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white ring-2 ring-emerald-400/50 shadow-[0_0_20px_rgba(16,185,129,0.4)] transition hover:bg-emerald-500"
-                >
-                  <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-                  </span>
-                  Ver telas reais →
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <HeroShowcase />
       </section>
 
-      {/* Fluxo didático passo a passo com moto andando entre os quadrados + fluxo completo */}
+      {/* Fluxo didático passo a passo com veículo percorrendo os quadrados */}
       <section id="passos" className="bg-white py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -214,10 +95,10 @@ export default function LandingPage() {
                 Fluxo completo do processo
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                Da chegada da moto à entrega: quem faz o quê em cada etapa
+                Da chegada do veículo à entrega: quem faz o quê em cada etapa
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                Cada pessoa da oficina sabe o momento exato de agir — e tudo se atualiza sozinho em tempo real.
+                Moto, carro ou caminhão — cada pessoa da oficina sabe o momento exato de agir, com tudo atualizado ao vivo.
               </p>
             </div>
 
@@ -227,7 +108,7 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-10">
-            <MotoJourneyTrack />
+            <VehicleJourneyTrack />
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -235,13 +116,13 @@ export default function LandingPage() {
                   step: "PASSO 01 · ATENDENTE",
                   icon: ClipboardCheck,
                   title: "Entrada pela placa + FIPE",
-                  desc: "Cadastra cliente e moto (com tabela FIPE e foto), registra quilometragem, problema relatado e escolhe o mecânico.",
+                  desc: "Cadastra cliente e veículo (moto, carro ou caminhão pela tabela FIPE e foto), registra quilometragem, problema e mecânico.",
                 },
                 {
                   step: "PASSO 02 · CLIENTE + ZAP",
                   icon: Smartphone,
                   title: "Diagnóstico e aprovação",
-                  desc: "O mecânico avalia a moto; você manda o link do orçamento no WhatsApp e o cliente aprova ou comenta com 1 clique.",
+                  desc: "O mecânico avalia o veículo no box ou bancada; você manda o orçamento no WhatsApp e o cliente aprova com 1 clique.",
                 },
                 {
                   step: "PASSO 03 · MECÂNICO + ESTOQUE",
@@ -253,7 +134,7 @@ export default function LandingPage() {
                   step: "PASSO 04 · ENTREGA + CAIXA",
                   icon: Wrench,
                   title: "Entrega, histórico e lucro",
-                  desc: "Ao entregar a moto, a OS sai do pátio, entra no histórico da placa e o valor soma direto no Financeiro do mês.",
+                  desc: "Ao entregar o veículo, a OS sai do pátio, entra no histórico da placa e o valor soma direto no Financeiro do mês.",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -321,7 +202,7 @@ export default function LandingPage() {
                 Tudo que o PhyPass entrega para sua oficina rodar sem improvisos
               </h2>
               <p className="mt-3 text-base text-slate-400">
-                Cada recurso abaixo já está pronto e rodando em produção para a sua oficina usar desde o primeiro dia.
+                Cada recurso abaixo já está pronto e rodando em produção para oficinas de motos, carros e linha pesada desde o primeiro dia.
               </p>
             </div>
             <div className="hidden text-slate-600 md:block">
@@ -364,7 +245,7 @@ export default function LandingPage() {
                 items: [
                   "Bipagem com leitor USB ou câmera do celular",
                   "Entrada em lote e lista de compras pronta",
-                  "Cálculo automático de margem + busca por moto",
+                  "Cálculo automático de margem + busca por veículo",
                 ],
               },
               {
@@ -377,11 +258,11 @@ export default function LandingPage() {
                 ],
               },
               {
-                icon: Bike,
-                title: "Motos, FIPE & Fotos",
+                icon: Car,
+                title: "Veículos, FIPE & Fotos",
                 items: [
-                  "Cadastro integrado à tabela FIPE oficial",
-                  "Até 8 fotos por moto + capa ao lado da placa",
+                  "Tabela FIPE oficial: Motos, Carros e Caminhões",
+                  "Até 8 fotos por veículo + capa ao lado da placa",
                   "Histórico completo + manutenções externas",
                 ],
               },
@@ -389,7 +270,7 @@ export default function LandingPage() {
                 icon: TrendingUp,
                 title: "Financeiro & Despesas",
                 items: [
-                  "Bruto, despesas, líquido e ticket médio por OS",
+                  "Bruto, despesas fixas/variáveis e ticket médio",
                   "Gráfico de 6 meses e comparativo mensal",
                   "Despesas categorizadas e fechamento impresso",
                 ],
@@ -448,8 +329,8 @@ export default function LandingPage() {
         integrations={{
           title: "Ferramentas do dia a dia unificadas",
           description:
-            "Tabela FIPE oficial, WhatsApp, leitor de código de barras e venda de balcão (PDV) falando entre si.",
-          tools: ["FIPE", "WhatsApp", "Scanner", "PDV"],
+            "Tabela FIPE (Motos, Carros e Caminhões), WhatsApp, leitor de código de barras e PDV falando entre si.",
+          tools: ["FIPE 3x", "WhatsApp", "Scanner", "PDV"],
         }}
         insights={{
           title: "Financeiro & Resultado Líquido",
@@ -484,15 +365,15 @@ export default function LandingPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {[
               {
-                q: "Precisa instalar algum programa pesado no computador?",
-                a: "Não. O PhyPass roda direto no navegador (Chrome, Edge, Safari) no PC do balcão e também pode ser instalado no celular como aplicativo (PWA).",
+                q: "Atende oficina de motos, carros e caminhões?",
+                a: "Sim. O PhyPass já conta com tabela FIPE para os três segmentos (Motos, Carros e Caminhões), cadastro por placa Mercosul, catálogo de peças/serviços e fluxo completo de OS.",
               },
               {
                 q: "O mecânico ou auxiliar consegue ver quanto a oficina faturou?",
                 a: "Não. O dono e o gerente (se autorizado pelo dono) veem o financeiro; atendente, mecânico-chefe sem permissão e mecânico/auxiliar veem só a operação.",
               },
               {
-                q: "O cliente da moto precisa criar senha para aprovar o orçamento?",
+                q: "O cliente precisa criar senha para aprovar o orçamento?",
                 a: "Não. Você envia um link exclusivo pelo WhatsApp e ele abre no próprio navegador do celular para aprovar ou recusar com 1 clique.",
               },
               {
@@ -517,7 +398,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-600 sm:flex-row sm:px-6">
           <span className="flex items-center gap-2 font-medium text-slate-800">
             <PhyPassLogo size={20} dotColor="#D83B0E" />
-            © {new Date().getFullYear()} PhyPass · ERP para Oficinas de Motos e Motopeças
+            © {new Date().getFullYear()} PhyPass · ERP para Oficinas de Motos, Carros e Caminhões
           </span>
           <div className="flex items-center gap-4">
             <a href="https://wa.me/5511982391515" target="_blank" rel="noopener noreferrer" className="hover:text-slate-950">

@@ -75,7 +75,7 @@ interface RoleInfo {
 const ALL_MODULES = [
   { key: "painel", name: "Painel do Pátio" },
   { key: "clientes", name: "Clientes" },
-  { key: "motos", name: "Motos & FIPE" },
+  { key: "veiculos", name: "Veículos & FIPE" },
   { key: "ordens", name: "OS & Kanban" },
   { key: "servicos", name: "Catálogo Serviços" },
   { key: "pecas", name: "Peças & PDV" },
@@ -94,7 +94,7 @@ const ROLES: RoleInfo[] = [
     icon: Shield,
     canDo: [
       "Vê o conta-giros de faturamento do mês e o resultado líquido",
-      "Acompanha despesas por categoria, margem e comparativo de 6 meses",
+      "Acompanha despesas fixas/variáveis, margem e comparativo de 6 meses",
       "Define se o Gerente / Mecânico-Chefe pode ou não ver o financeiro",
       "Gerencia equipe, logo da oficina, prazo de cancelamento e múltiplas unidades",
     ],
@@ -108,7 +108,7 @@ const ROLES: RoleInfo[] = [
     subtitle: "Coordena o pátio, distribui ordens e controla a reposição.",
     icon: Users,
     canDo: [
-      "Distribui e acompanha todas as motos no Quadro Kanban em tempo real",
+      "Distribui e acompanha todos os veículos no Quadro Kanban em tempo real",
       "Faz entrada em lote de peças, ajusta preços, margem e lista de compras",
       "Cadastra serviços padrão, tipos de peça e novos membros da equipe",
       "Acessa o Financeiro somente se o Proprietário liberar na configuração",
@@ -120,13 +120,13 @@ const ROLES: RoleInfo[] = [
     code: "ATENDENTE",
     defaultMemberId: "attendant",
     title: "Atendente / Balcão",
-    subtitle: "Agilidade na recepção da moto, orçamento e venda rápida.",
+    subtitle: "Agilidade na recepção do veículo, orçamento e venda rápida.",
     icon: UserCheck,
     canDo: [
-      "Cadastra clientes (com busca automática de CEP) e motos pela tabela FIPE",
+      "Cadastra clientes (busca automática de CEP) e veículos pela FIPE (motos, carros e caminhões)",
       "Abre OS com foto e placa Mercosul e envia o orçamento no WhatsApp",
       "Realiza vendas rápidas de balcão (PDV) com leitor USB ou câmera",
-      "Registra a entrega da moto e imprime OS, orçamento ou recibo",
+      "Registra a entrega do veículo e imprime OS, orçamento ou recibo",
     ],
     restricted: "Não vê faturamento mensal, despesas nem lucro líquido.",
     modules: ALL_MODULES.filter(
@@ -137,13 +137,13 @@ const ROLES: RoleInfo[] = [
     code: "MECÂNICO",
     defaultMemberId: "mechanic",
     title: "Mecânico / Auxiliar",
-    subtitle: "Foco total na bancada, diagnóstico e execução sem distrações.",
+    subtitle: "Foco total no box ou bancada, diagnóstico e execução sem distrações.",
     icon: Wrench,
     canDo: [
-      "Enxerga a fila de motos da oficina e filtra pelas próprias ordens",
+      "Enxerga a fila de veículos da oficina e filtra pelas próprias ordens",
       "Registra diagnóstico, quilometragem, observações e serviços realizados",
-      "Consulta peças compatíveis por modelo de moto e lança na OS",
-      "Move a moto entre Diagnóstico, Execução, Aguardando peça e Finalizada",
+      "Consulta peças compatíveis por modelo de veículo e lança na OS",
+      "Move o veículo entre Diagnóstico, Execução, Aguardando peça e Finalizada",
     ],
     restricted: "Não vê faturamento, despesas, custos nem cadastro de equipe.",
     modules: ALL_MODULES.filter(

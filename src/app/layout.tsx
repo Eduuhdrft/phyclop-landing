@@ -16,18 +16,20 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://phyclop.com.br"),
-  title: "PhyPass — Sistema ERP para Oficinas de Motos e Motopeças",
+  title: "PhyPass — Sistema ERP para Oficinas de Motos, Carros e Caminhões",
   description:
-    "PhyPass ERP: controle de ordens de serviço em Kanban, placa Mercosul, aprovação de orçamento pelo WhatsApp, leitor de código de barras, PDV e financeiro para oficinas de motos.",
+    "PhyPass ERP: controle de ordens de serviço em Kanban, tabela FIPE (motos, carros e caminhões), placa Mercosul, aprovação pelo WhatsApp, código de barras, PDV e financeiro.",
   keywords: [
     "PhyPass",
     "PhyPass ERP",
     "Phyclop",
+    "sistema para oficina mecânica",
     "sistema para oficina de motos",
-    "programa para oficina mecânica de motos",
-    "ordem de serviço moto",
+    "sistema para auto center",
+    "sistema para oficina de caminhões",
+    "ordem de serviço Kanban",
     "orçamento whatsapp oficina",
-    "controle de estoque motopeças",
+    "controle de estoque autopeças e motopeças",
   ],
   alternates: {
     canonical: "/",
@@ -46,23 +48,23 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "https://phyclop.com.br/",
     siteName: "PhyPass ERP",
-    title: "PhyPass — Sistema ERP para Oficinas de Motos e Motopeças",
+    title: "PhyPass — Sistema ERP para Oficinas de Motos, Carros e Caminhões",
     description:
-      "Ordens de serviço em Kanban, placa Mercosul, orçamento aprovado no WhatsApp, leitor de código de barras, PDV e financeiro completo.",
+      "Ordens de serviço em Kanban, FIPE integrada (motos, carros e caminhões), orçamento aprovado no WhatsApp, leitor de código de barras, PDV e financeiro completo.",
     images: [
       {
         url: "/screens/painel.png",
         width: 1366,
         height: 820,
-        alt: "Painel do sistema PhyPass ERP para oficinas de motos",
+        alt: "Painel do sistema PhyPass ERP para oficinas mecânicas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PhyPass — Sistema ERP para Oficinas de Motos",
+    title: "PhyPass — Sistema ERP para Oficinas de Motos, Carros e Caminhões",
     description:
-      "Controle sua oficina de motos pela placa: Kanban, orçamento no WhatsApp, estoque com leitor e financeiro.",
+      "Controle sua oficina pela placa: Kanban, FIPE 3 modais, orçamento no WhatsApp, estoque com leitor e financeiro.",
     images: ["/screens/painel.png"],
   },
 };
@@ -76,7 +78,7 @@ const jsonLd = {
   operatingSystem: "Web",
   url: "https://phyclop.com.br",
   description:
-    "Sistema de gestão ERP para oficinas de motos e motopeças com ordens de serviço em Kanban, orçamento pelo WhatsApp, código de barras, PDV e financeiro.",
+    "Sistema de gestão ERP para oficinas de motos, carros, auto centers e caminhões com ordens de serviço em Kanban, orçamento pelo WhatsApp, código de barras, PDV e financeiro.",
   publisher: {
     "@type": "Organization",
     name: "Phyclop",

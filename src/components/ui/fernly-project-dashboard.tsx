@@ -158,38 +158,38 @@ const SEED_ORDERS: WorkOrderCard[] = [
     id: "os1",
     osNumber: 1482,
     plate: "BRA2E19",
-    moto: "Honda CB 500F",
-    title: "Troca de kit relação + pastilha dianteira",
-    tag: "Freios",
+    moto: "Toyota Corolla 2.0",
+    title: "Troca kit correia dentada + alinhamento 3D",
+    tag: "Revisão",
     pri: "high",
     status: "progress",
     due: 0,
     who: ["cm", "bg"],
     prog: 0.72,
     notes: 4,
-    amount: 940,
+    amount: 1890,
   },
   {
     id: "os2",
     osNumber: 1485,
     plate: "FGH4J56",
-    moto: "Yamaha MT-07",
-    title: "Troca de embreagem e cabo + regulagem",
-    tag: "Motor",
+    moto: "Volvo FH 540",
+    title: "Revisão sistema freio a ar + cuíca traseira",
+    tag: "Freios",
     pri: "high",
     status: "progress",
     due: 1,
     who: ["rs", "cm"],
     prog: 0.55,
     notes: 6,
-    amount: 1680,
+    amount: 4650,
   },
   {
     id: "os3",
     osNumber: 1488,
     plate: "KLM7N89",
-    moto: "Honda XRE 300",
-    title: "Aguardando estator original Honda",
+    moto: "Honda CB 500F",
+    title: "Aguardando estator original + junta",
     tag: "Elétrica",
     pri: "med",
     status: "todo",
@@ -197,14 +197,14 @@ const SEED_ORDERS: WorkOrderCard[] = [
     who: ["la"],
     prog: 0.15,
     notes: 3,
-    amount: 790,
+    amount: 940,
   },
   {
     id: "os4",
     osNumber: 1490,
     plate: "PQR2S34",
-    moto: "Kawasaki Ninja 400",
-    title: "Revisão 15.000 km + troca de fluido Motul",
+    moto: "Jeep Compass 2.0",
+    title: "Revisão 60.000 km + fluido de câmbio",
     tag: "Revisão",
     pri: "med",
     status: "review",
@@ -212,22 +212,22 @@ const SEED_ORDERS: WorkOrderCard[] = [
     who: ["cm"],
     prog: 0.92,
     notes: 5,
-    amount: 1120,
+    amount: 2140,
   },
   {
     id: "os5",
     osNumber: 1491,
     plate: "XYZ9W10",
-    moto: "Triumph Tiger 900",
-    title: "Par de pneus Michelin Anakee + balanceamento",
-    tag: "Pneus",
+    moto: "Scania R450 Highline",
+    title: "Jogo de filtros diesel Racor + óleo 15W40",
+    tag: "Motor",
     pri: "high",
     status: "todo",
     due: 3,
     who: ["bg", "mp"],
     prog: 0.1,
     notes: 2,
-    amount: 2150,
+    amount: 2890,
   },
   {
     id: "os6",
@@ -248,8 +248,8 @@ const SEED_ORDERS: WorkOrderCard[] = [
     id: "os7",
     osNumber: 1480,
     plate: "JKL3M21",
-    moto: "Yamaha Fazer 250",
-    title: "Retífica de cabeçote e juntas completas",
+    moto: "VW Golf TSI 1.4",
+    title: "Retífica de cabeçote e troca de bomba d'água",
     tag: "Motor",
     pri: "high",
     status: "done",
@@ -257,29 +257,29 @@ const SEED_ORDERS: WorkOrderCard[] = [
     who: ["rs"],
     prog: 1,
     notes: 7,
-    amount: 2380,
+    amount: 3420,
   },
   {
     id: "os8",
     osNumber: 1493,
     plate: "MNO8P42",
-    moto: "Honda PCX 160",
-    title: "Troca de correia CVT + roletes",
-    tag: "Motor",
+    moto: "Yamaha MT-07",
+    title: "Troca kit relação + par de pneus Michelin",
+    tag: "Pneus",
     pri: "med",
     status: "todo",
     due: 4,
     who: ["cm", "mp"],
     prog: 0.2,
     notes: 1,
-    amount: 640,
+    amount: 1980,
   },
   {
     id: "os9",
     osNumber: 1486,
     plate: "RST6U91",
-    moto: "Suzuki V-Strom 650",
-    title: "Scanner de injeção + troca de bateria Moura",
+    moto: "Mercedes-Benz Actros",
+    title: "Scanner eletrônica diesel + bateria 150Ah",
     tag: "Elétrica",
     pri: "med",
     status: "review",
@@ -287,14 +287,14 @@ const SEED_ORDERS: WorkOrderCard[] = [
     who: ["la"],
     prog: 0.88,
     notes: 3,
-    amount: 870,
+    amount: 2740,
   },
   {
     id: "os10",
     osNumber: 1474,
     plate: "UVW1X55",
-    moto: "Royal Enfield Meteor 350",
-    title: "Revisão geral + alinhamento de roda",
+    moto: "Fiat Strada 1.4",
+    title: "Revisão suspensão dianteira + balanceamento",
     tag: "Revisão",
     pri: "low",
     status: "done",
@@ -302,41 +302,41 @@ const SEED_ORDERS: WorkOrderCard[] = [
     who: ["bg"],
     prog: 1,
     notes: 2,
-    amount: 580,
+    amount: 890,
   },
 ];
 
 const SEED_YARD_MINI: ActiveBench[] = [
-  { id: "y1", plate: "BRA2E19", moto: "Honda CB 500F", service: "Kit relação + freio", due: 0, tone: "orange" },
-  { id: "y2", plate: "FGH4J56", moto: "Yamaha MT-07", service: "Embreagem completa", due: 1, tone: "teal" },
-  { id: "y3", plate: "KLM7N89", moto: "Honda XRE 300", service: "Estator (aguardando peça)", due: 2, tone: "amber" },
-  { id: "y4", plate: "PQR2S34", moto: "Kawasaki Ninja 400", service: "Revisão 15 mil km", due: 0, tone: "blue" },
-  { id: "y5", plate: "XYZ9W10", moto: "Triumph Tiger 900", service: "Troca par de pneus", due: 3, tone: "violet" },
+  { id: "y1", plate: "BRA2E19", moto: "Toyota Corolla 2.0", service: "Correia dentada + alinhamento", due: 0, tone: "orange" },
+  { id: "y2", plate: "FGH4J56", moto: "Volvo FH 540", service: "Freio a ar + cuíca traseira", due: 1, tone: "teal" },
+  { id: "y3", plate: "KLM7N89", moto: "Honda CB 500F", service: "Estator (aguardando peça)", due: 2, tone: "amber" },
+  { id: "y4", plate: "PQR2S34", moto: "Jeep Compass 2.0", service: "Revisão 60 mil km", due: 0, tone: "blue" },
+  { id: "y5", plate: "XYZ9W10", moto: "Scania R450 Highline", service: "Filtros diesel + óleo 15W40", due: 3, tone: "violet" },
 ];
 
 const SEED_BENCH_TEAM: BenchMember[] = [
-  { id: "m1", name: "Carlos Mendes", role: "Mecânico-Chefe", tint: "#FFD7C7", service: "OS #1482 · CB 500F", state: "prog" },
-  { id: "m2", name: "Rafael Souza", role: "Motor", tint: "#D1FAE5", service: "OS #1485 · MT-07", state: "prog" },
-  { id: "m3", name: "Lucas Almeida", role: "Elétrica", tint: "#DBEAFE", service: "OS #1486 · V-Strom 650", state: "done" },
-  { id: "m4", name: "Bruno Gomes", role: "Freios & Pneus", tint: "#EDE9FE", service: "OS #1491 · Tiger 900", state: "pend" },
+  { id: "m1", name: "Carlos Mendes", role: "Mecânico-Chefe", tint: "#FFD7C7", service: "OS #1482 · Corolla 2.0", state: "prog" },
+  { id: "m2", name: "Rafael Souza", role: "Motor & Diesel", tint: "#D1FAE5", service: "OS #1485 · Volvo FH 540", state: "prog" },
+  { id: "m3", name: "Lucas Almeida", role: "Elétrica", tint: "#DBEAFE", service: "OS #1486 · MB Actros", state: "done" },
+  { id: "m4", name: "Bruno Gomes", role: "Freios & Pneus", tint: "#EDE9FE", service: "OS #1493 · MT-07", state: "pend" },
 ];
 
 const EVENTS: CalEvent[] = [
-  { d: 0, from: "09:30", to: "11:00", title: "Entrega Ninja 400 · Revisão 15k", plate: "PQR2S34", kind: "entrega", who: ["cm", "jr"] },
-  { d: 0, from: "15:00", to: "16:30", title: "Entrega Honda CB 500F · Rafael", plate: "BRA2E19", kind: "entrega", who: ["cm"] },
-  { d: 1, from: "10:00", to: "11:30", title: "Teste de rodagem MT-07", plate: "FGH4J56", kind: "revisao", who: ["rs", "cm"] },
-  { d: 1, from: "14:00", to: "15:00", title: "Retorno cliente Suzuki V-Strom", plate: "RST6U91", kind: "retorno", who: ["la", "jr"] },
-  { d: 2, from: "08:30", to: "09:30", title: "Recebimento pedido estator Honda", plate: "KLM7N89", kind: "pecas", who: ["la"] },
-  { d: 3, from: "11:00", to: "13:00", title: "Troca pneus Triumph Tiger 900", plate: "XYZ9W10", kind: "diagnostico", who: ["bg", "mp"] },
-  { d: 4, from: "16:00", to: "17:00", title: "Entrega Honda PCX 160 · CVT", plate: "MNO8P42", kind: "entrega", who: ["cm", "mp"] },
+  { d: 0, from: "09:30", to: "11:00", title: "Entrega Jeep Compass · Revisão 60k", plate: "PQR2S34", kind: "entrega", who: ["cm", "jr"] },
+  { d: 0, from: "15:00", to: "16:30", title: "Entrega Toyota Corolla · Alinhamento", plate: "BRA2E19", kind: "entrega", who: ["cm"] },
+  { d: 1, from: "10:00", to: "11:30", title: "Teste de freios Volvo FH 540", plate: "FGH4J56", kind: "revisao", who: ["rs", "cm"] },
+  { d: 1, from: "14:00", to: "15:00", title: "Retorno frota MB Actros", plate: "RST6U91", kind: "retorno", who: ["la", "jr"] },
+  { d: 2, from: "08:30", to: "09:30", title: "Recebimento estator Honda CB 500F", plate: "KLM7N89", kind: "pecas", who: ["la"] },
+  { d: 3, from: "11:00", to: "13:00", title: "Filtros e lubrificação Scania R450", plate: "XYZ9W10", kind: "diagnostico", who: ["bg", "mp"] },
+  { d: 4, from: "16:00", to: "17:00", title: "Entrega Yamaha MT-07 · Relação", plate: "MNO8P42", kind: "entrega", who: ["cm", "mp"] },
   { d: -1, from: "17:00", to: "17:45", title: "CG 160 Titan entregue no caixa", plate: "DEF5G78", kind: "entrega", who: ["mp", "jr"] },
-  { d: 6, from: "09:00", to: "10:30", title: "Revisão preventiva Yamaha R3", plate: "HJK9B12", kind: "revisao", who: ["rs"] },
+  { d: 6, from: "09:00", to: "10:30", title: "Revisão preventiva VW Polo TSI", plate: "HJK9B12", kind: "revisao", who: ["rs"] },
 ];
 
 const NOTICES: Notice[] = [
-  { id: "n1", who: "jr", verb: "aprovou pelo WhatsApp", what: "OS #1485 · Yamaha MT-07", tail: "R$ 1.680", ago: "4m", unread: true, view: "tasks" },
-  { id: "n2", who: "la", verb: "marcou", what: "OS #1486 · V-Strom 650", tail: "pronta para teste", ago: "26m", unread: true, view: "tasks" },
-  { id: "n3", who: "cm", verb: "agendou entrega", what: "Honda CB 500F (BRA2E19)", tail: "para hoje 16h30", ago: "1h", unread: true, view: "calendar" },
+  { id: "n1", who: "jr", verb: "aprovou pelo WhatsApp", what: "OS #1485 · Volvo FH 540", tail: "R$ 4.650", ago: "4m", unread: true, view: "tasks" },
+  { id: "n2", who: "la", verb: "marcou", what: "OS #1486 · MB Actros", tail: "pronto para teste", ago: "26m", unread: true, view: "tasks" },
+  { id: "n3", who: "cm", verb: "agendou entrega", what: "Toyota Corolla (BRA2E19)", tail: "para hoje 16h30", ago: "1h", unread: true, view: "calendar" },
 ];
 
 const STATUSES: { id: Status; label: string; dot: string }[] = [
@@ -637,7 +637,7 @@ function PhyPassMark() {
 
 export function FernlyDashboard({
   accent: initialAccent = "#D83B0E",
-  workspaceName = "Apex Moto Garage",
+  workspaceName = "Apex Auto, Moto & Diesel",
   userName = "Marcos · Gerente",
   theme: initialTheme = "light",
   className = "",
@@ -775,7 +775,7 @@ export function FernlyDashboard({
 
   function handleCreateOrder(e: FormEvent) {
     e.preventDefault();
-    const moto = newMoto.trim() || "Honda CG 160 Fan";
+    const moto = newMoto.trim() || "Toyota Corolla 2.0";
     const plate = (newPlate.trim().toUpperCase().replace(/[^A-Z0-9]/g, "") || "QWE8R12").slice(0, 7);
     const title = newTitle.trim() || "Revisão geral e diagnóstico";
     const created: WorkOrderCard = {
@@ -932,8 +932,8 @@ export function FernlyDashboard({
                     setSearch(e.target.value);
                     if (e.target.value && view !== "tasks") setView("tasks");
                   }}
-                  placeholder="Buscar placa, OS ou moto..."
-                  aria-label="Buscar por placa, OS ou modelo de moto"
+                  placeholder="Buscar placa, OS ou veículo..."
+                  aria-label="Buscar por placa, OS ou modelo de veículo"
                   className="fy-focus w-full rounded-[11px] border border-[var(--border)] bg-[var(--muted)] py-1.5 pl-9 pr-4 text-[13px] text-[var(--foreground)] placeholder:text-[var(--fy-faint)] sm:pr-10"
                 />
                 <span className="fy-mono pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border)] bg-[var(--card)] px-1.5 py-0.5 text-[10px] text-[var(--fy-faint)] sm:inline-block">
@@ -1231,12 +1231,12 @@ export function FernlyDashboard({
                       </div>
                       <div>
                         <label className="block text-[11px] font-semibold text-[var(--muted-foreground)]">
-                          Modelo da moto
+                          Modelo do veículo
                         </label>
                         <input
                           value={newMoto}
                           onChange={(e) => setNewMoto(e.target.value)}
-                          placeholder="Honda CB 500X"
+                          placeholder="Ex.: Corolla 2.0, CB 500F ou FH 540"
                           className="fy-focus mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                         />
                       </div>
@@ -1248,7 +1248,7 @@ export function FernlyDashboard({
                       <input
                         value={newTitle}
                         onChange={(e) => setNewTitle(e.target.value)}
-                        placeholder="Ex.: Troca de óleo Motul + filtro + relação"
+                        placeholder="Ex.: Troca de óleo + filtros + revisão de freios"
                         className="fy-focus mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                       />
                     </div>
@@ -1557,7 +1557,7 @@ function DashboardContent({
                   onFocus={() => setHoverBar(i)}
                   onBlur={() => setHoverBar(null)}
                   className="group relative flex h-full flex-col items-center justify-end gap-2 outline-none cursor-pointer"
-                  aria-label={`${b.full}: ${b.count} motos (${b.v}%)`}
+                  aria-label={`${b.full}: ${b.count} veículos (${b.v}%)`}
                 >
                   <AnimatePresence>
                     {active && (
@@ -1597,7 +1597,7 @@ function DashboardContent({
               <PlateBadge plate="BRA2E19" />
             </div>
             <p className="mt-3 text-[15px] font-bold leading-snug text-[var(--foreground)]">
-              Honda CB 500F · Troca kit relação e pastilhas
+              Toyota Corolla 2.0 · Correia dentada e alinhamento
             </p>
             <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
               <Clock className="h-3.5 w-3.5 text-[var(--fy-700)]" />
@@ -1615,14 +1615,14 @@ function DashboardContent({
           </button>
         </section>
 
-        {/* sd: Lista rápida de motos no pátio + Swirl Cronômetro */}
+        {/* sd: Lista rápida de veículos no pátio + Swirl Cronômetro */}
         <div className="fy-side">
           <section
             style={{ gridArea: "pr", boxShadow: "var(--fy-shadow)" }}
             className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-[14px] font-bold text-[var(--foreground)]">Motos no Pátio</h3>
+              <h3 className="text-[14px] font-bold text-[var(--foreground)]">Veículos no Pátio</h3>
               <button
                 type="button"
                 onClick={onOpenOrderDialog}
@@ -1845,7 +1845,7 @@ function DashboardContent({
       {/* Hint rápido sobre interação */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-[12px] text-[var(--muted-foreground)]">
         <span>
-          Experimente arrastar ou avançar uma moto no <strong className="text-[var(--foreground)]">Quadro Kanban</strong> — os números acima mudam na hora.
+          Experimente arrastar ou avançar um veículo no <strong className="text-[var(--foreground)]">Quadro Kanban</strong> — os números acima mudam na hora.
         </span>
         <span className="fy-mono text-[11px] text-[var(--fy-text)]">
           Data base: {fmtShort.format(today)}
@@ -2108,7 +2108,7 @@ function CalendarContent({
             Agenda de Entregas
           </h2>
           <p className="text-[13px] text-[var(--muted-foreground)]">
-            Previsão de saída de motos, testes de rodagem e recebimento de peças.
+            Previsão de saída de veículos, testes de rodagem e recebimento de peças.
           </p>
         </div>
 
@@ -2222,7 +2222,7 @@ function CalendarContent({
             </div>
           ) : (
             <p className="mt-4 text-[12px] text-[var(--muted-foreground)]">
-              Nenhuma entrega marcada para este dia. Clique em hoje para ver as motos em saída.
+              Nenhuma entrega marcada para este dia. Clique em hoje para ver os veículos em saída.
             </p>
           )}
         </section>
